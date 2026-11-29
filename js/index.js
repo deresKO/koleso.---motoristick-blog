@@ -8,5 +8,6 @@ window.router = new Router(Routes, "welcome");
 window.addEventListener("hashchange", () => {
     document.getElementById("menu-check").checked = false;
     document.getElementById("rozbal-check").checked = false;
+    document.getElementById("rozbal-nastroje-check").checked = false;
     window.scrollTo(0, 0);
 });

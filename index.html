@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Motoristický blog o spoľahlivých autách, výbere jazdených vozidiel a údržbe.">
-    <link rel="stylesheet" href="screenStyle.css?v=7" media="screen">
+    <link rel="stylesheet" href="screenStyle.css?v=8" media="screen">
     <link rel="stylesheet" href="public/css/printStyle.css" media="print">
     <link rel="icon" type="image/svg+xml" href="fig/favicon.svg">
     <title>Motoristický blog | koleso.</title>
@@ -32,6 +32,14 @@
                                 <a href="#article/6" class="clanok">Hudba do auta</a>
                                 <a href="#article/7" class="clanok">5 športových áut</a>
                                 <a href="#articles/1" class="clanok">Články zo servera</a>
+                            </div>
+                        </div>
+                        <div class="rozbal">
+                            <input type="checkbox" id="rozbal-nastroje-check" class="rozbal-checkbox" aria-label="Rozbaliť zoznam nástrojov">
+                            <label for="rozbal-nastroje-check" class="clanok rozbal-tl">Nástroje <span class="sip">&#9662;</span></label>
+                            <div class="rozbal-obsah">
+                                <a href="#trasa" class="clanok">Kalkulačka trasy</a>
+                                <a href="#porovnanie" class="clanok">Porovnanie áut</a>
                             </div>
                         </div>
                         <a href="#opinions" class="clanok">Názory</a>
@@ -65,7 +73,7 @@
         </div>
     </footer>
 
-
+    <!-- ===== Šablóny pre dynamicky vkladané HTML ===== -->
     <script id="template-welcome" type="text/template">
         <section class="uvod">
             <svg viewBox="0 0 100 100" width="150" height="150" role="img" aria-label="Koleso s logom blogu" class="koleso">
@@ -90,6 +98,12 @@
             <li class="karta"><a href="#article/5">Zimné pneumatiky: kedy ich prezuť a ako ich vybrať</a><span>Teploty, dezén, označenie a skladovanie.</span></li>
     <li class="karta"><a href="#article/6">Hudba do auta: čo si pustiť na dlhú cestu</a><span>Odporúčaný album na počúvanie počas jazdy.</span></li>
             <li class="karta"><a href="#article/7">5 športových áut: počúvaj, ako znejú</a><span>Päť superaut s tlačidlom, ktoré naštartuje motor.</span></li>
+        </ul>
+
+        <h2>Nástroje</h2>
+        <ul class="zoznam-clankov">
+            <li class="karta"><a href="#trasa">Kalkulačka trasy</a><span>Koľko zaplatíš za palivo na ceste a kedy by sa oplatilo elektro.</span></li>
+            <li class="karta"><a href="#porovnanie">Porovnanie áut</a><span>Vyber dve športové autá a pozri, ktoré vyhráva v jednotlivých parametroch.</span></li>
         </ul>
 
         <section class="uvod-nazory">
@@ -172,6 +186,7 @@
                 <li><strong>Dokumentácia:</strong> porovnaj stav kilometrov so servisnými záznamami.</li>
             </ul>
     
+            <!-- tento typ zmensovania mam ale ide to aj bez neho -->
     
             <figure>
                 <img src="fig/obrazokauta-800.jpg"
@@ -552,6 +567,7 @@
                     <span class="btn-motor-ikona" aria-hidden="true">&#128266;</span>
                     <span class="btn-motor-text">Naštartovať motor</span>
                 </button>
+                <p class="auto-odkaz"><a href="#porovnanie/porsche" class="spat">Porovnať s iným autom &rarr;</a></p>
             </section>
 
             <section class="auto-karta" id="auto-gtr">
@@ -566,6 +582,7 @@
                     <span class="btn-motor-ikona" aria-hidden="true">&#128266;</span>
                     <span class="btn-motor-text">Naštartovať motor</span>
                 </button>
+                <p class="auto-odkaz"><a href="#porovnanie/gtr" class="spat">Porovnať s iným autom &rarr;</a></p>
             </section>
 
             <section class="auto-karta" id="auto-huracan">
@@ -580,6 +597,7 @@
                     <span class="btn-motor-ikona" aria-hidden="true">&#128266;</span>
                     <span class="btn-motor-text">Naštartovať motor</span>
                 </button>
+                <p class="auto-odkaz"><a href="#porovnanie/huracan" class="spat">Porovnať s iným autom &rarr;</a></p>
             </section>
 
             <section class="auto-karta" id="auto-mustang">
@@ -588,12 +606,13 @@
                 <figure>
                     <img src="fig/sport-mustang.jpg" alt="Ford Mustang GT na ceste" class="obrazok1" width="800" height="450" loading="lazy">
                 </figure>
-                <ul class="auto-spec"><li><strong>Motor:</strong> 5,0 l atmosférický V8</li><li><strong>Výkon:</strong> približne 450 k</li><li><strong>0 – 100 km/h:</strong> okolo 4,5 s</li></ul>
+                <ul class="auto-spec"><li><strong>Motor:</strong> 5,0 l atmosférický V8</li><li><strong>Výkon:</strong> približne 450 k</li><li><strong>0 – 100 km/h:</strong> okolo 5,3 s</li></ul>
                 <p class="odsek">Mustang je legenda, ktorá ponúka veľký V8 a pohon zadných kolies za zlomok ceny európskych superaut. Zvuk je hlboký a dunivý, presne taký, aký od amerického svalového auta čakáš. Je to ideálna voľba pre tých, ktorí chcú zážitok bez astronomickej ceny.</p>
                 <button type="button" class="btn-motor" data-sound="audio/mustang.mp3" aria-pressed="false">
                     <span class="btn-motor-ikona" aria-hidden="true">&#128266;</span>
                     <span class="btn-motor-text">Naštartovať motor</span>
                 </button>
+                <p class="auto-odkaz"><a href="#porovnanie/mustang" class="spat">Porovnať s iným autom &rarr;</a></p>
             </section>
 
             <section class="auto-karta" id="auto-ferrari">
@@ -608,11 +627,13 @@
                     <span class="btn-motor-ikona" aria-hidden="true">&#128266;</span>
                     <span class="btn-motor-text">Naštartovať motor</span>
                 </button>
+                <p class="auto-odkaz"><a href="#porovnanie/ferrari" class="spat">Porovnať s iným autom &rarr;</a></p>
             </section>
 
             <section>
                 <h2>Na záver</h2>
                 <p class="odsek">Každé z týchto áut je iné: boxer, V6, V8 aj V10, atmosférik aj turbo. Spoločné majú to, že jazda v nich je zážitok. Ktoré z nich by si si vybral ty? Napíš nám to do <a href="#addOpinion" class="spat">názorov</a>.</p>
+                <p class="odsek">Chceš vedieť, ktoré z nich je naozaj najlepšie? Pozri si <a href="#porovnanie" class="spat">porovnanie áut</a> alebo si v <a href="#trasa" class="spat">kalkulačke trasy</a> spočítaj, koľko by ťa stála jazda s ktorýmkoľvek z nich.</p>
                 <p class="odsek poznamka-zvuk">Pozn.: zvuky na stránke sú ilustračné a nie sú nahrávkou skutočných áut. Údaje o výkone a zrýchlení sú orientačné a líšia sa podľa verzie a modelového roka.</p>
             </section>
             <nav class="spat-nav" aria-label="Navigácia späť"><a href="#welcome" class="spat">&larr; Späť na hlavnú stránku</a></nav>
@@ -622,6 +643,102 @@
         </aside>
 </script>
 
+
+    <script id="template-trasa" type="text/template">
+        <h1>Kalkulačka trasy</h1>
+        <p class="odsek">Zadaj dĺžku trasy a spotrebu. Výsledok sa prepočítava hneď pri písaní a posledné hodnoty si stránka zapamätá. Spotrebu môžeš doplniť aj z jedného z áut v zozname.</p>
+        <form id="tripFrm" class="formular">
+            <label for="kmElm">Dĺžka trasy (km)</label>
+            <input type="text" id="kmElm" name="km" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="napr. 350" required>
+
+            <label for="carElm">Auto</label>
+            <select id="carElm" name="auto">
+                <option value="">Vlastná spotreba</option>
+            </select>
+
+            <label for="spotrebaElm">Spotreba (l/100 km)</label>
+            <input type="text" id="spotrebaElm" name="spotreba" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="napr. 7,5" required>
+
+            <label for="cenaElm">Cena paliva (&euro;/l)</label>
+            <input type="text" id="cenaElm" name="cena" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="napr. 1,60" required>
+
+            <fieldset class="elektro">
+                <legend>Porovnanie s elektromobilom (nepovinné)</legend>
+                <label for="kwhElm">Spotreba (kWh/100 km)</label>
+                <input type="text" id="kwhElm" name="kwh" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="napr. 17">
+                <label for="cenakwhElm">Cena elektriny (&euro;/kWh)</label>
+                <input type="text" id="cenakwhElm" name="cenakwh" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="napr. 0,25">
+            </fieldset>
+
+            <div class="tlacidla">
+                <button type="reset">Vymazať</button>
+            </div>
+        </form>
+        <section id="tripResult" class="vysledok" aria-live="polite"></section>
+        <p class="odsek"><a href="#welcome" class="spat">&larr; Späť na hlavnú stránku</a></p>
+    </script>
+
+    <script id="template-trasa-vysledok" type="text/template">
+        {{#ok}}
+        <h2>Cena trasy</h2>
+        <p class="velke-cislo">{{fuelCost}}</p>
+        <p class="odsek">Na {{km}} km spotrebuješ približne {{litres}} l paliva. Jazda vychádza na {{costPer100}} na 100 km.</p>
+        {{#hasEv}}
+        <ul class="grafy">
+            {{#bars}}
+            <li>
+                <span class="graf-popis">{{label}}</span>
+                <svg class="graf" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="graf-{{id}}" x="0" y="0" width="{{width}}" height="8"></rect></svg>
+                <strong>{{cost}}</strong>
+            </li>
+            {{/bars}}
+        </ul>
+        <p class="odsek">Elektromobil by na tej istej trase spotreboval {{evKwh}} kWh. {{verdict}}</p>
+        {{/hasEv}}
+        {{/ok}}
+        {{^ok}}
+        <p class="odsek">Vyplň dĺžku trasy, spotrebu a cenu paliva (čísla, desatinná čiarka alebo bodka) a hneď uvidíš cenu cesty.</p>
+        {{/ok}}
+    </script>
+
+    <script id="template-porovnanie" type="text/template">
+        <h1>Porovnanie áut</h1>
+        <p class="odsek">Vyber dve autá z článku o športových autách. Lepšia hodnota je v tabuľke zvýraznená farbou aj označením &bdquo;lepšie&ldquo;.</p>
+        <form id="cmpFrm" class="formular">
+            <label for="cmpA">Prvé auto</label>
+            <select id="cmpA" name="a"></select>
+            <label for="cmpB">Druhé auto</label>
+            <select id="cmpB" name="b"></select>
+        </form>
+        <div id="cmpResult" aria-live="polite"></div>
+        <p class="odsek"><a href="#article/7" class="spat">&larr; Späť na článok o športových autách</a></p>
+    </script>
+
+    <script id="template-porovnanie-tabulka" type="text/template">
+        <div class="tabulka">
+            <table class="cmp">
+                <caption>{{a.name}} oproti {{b.name}}</caption>
+                <thead>
+                    <tr><th scope="col">Parameter</th><th scope="col">{{a.name}}</th><th scope="col">{{b.name}}</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Motor</th><td>{{a.engine}}</td><td>{{b.engine}}</td></tr>
+                    {{#rows}}
+                    <tr>
+                        <th scope="row">{{label}}</th>
+                        <td{{#aWin}} class="vitaz"{{/aWin}}>{{aText}}{{#aWin}} <span class="znacka">&#10003; lepšie</span>{{/aWin}}</td>
+                        <td{{#bWin}} class="vitaz"{{/bWin}}>{{bText}}{{#bWin}} <span class="znacka">&#10003; lepšie</span>{{/bWin}}</td>
+                    </tr>
+                    {{/rows}}
+                </tbody>
+                <tfoot>
+                    <tr><td colspan="3">{{a.name}}: {{a.variant}}. {{b.name}}: {{b.variant}}. Údaje sú orientačné.</td></tr>
+                </tfoot>
+            </table>
+        </div>
+        <p class="vyhodnotenie">{{summary}}</p>
+        <p class="odsek poznamka-zvuk">Zdroje: <a href="{{a.sourceUrl}}" target="_blank" rel="noopener">{{a.name}}</a>, <a href="{{b.sourceUrl}}" target="_blank" rel="noopener">{{b.name}}</a>.</p>
+    </script>
 
     <script id="template-kontakt" type="text/template">
         <h1>Kontakt</h1>

@@ -102,3 +102,12 @@ main a[href^="http"]::after {
 .spotify, iframe { 
     display: none !important; 
 }
+
+
+.btn-motor, .auto-odkaz, .formular { 
+    display: none !important; 
+}
+
+.cmp td.vitaz { 
+    font-weight: bold; 
+}

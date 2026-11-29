@@ -1,4 +1,6 @@
 import OpinionsHandlerMustache from "./opinionsHandlerMustache.js";
+import TripCalculator from "./tripCalculator.js";
+import CarComparer from "./carComparer.js";
 
 const PAGE_SIZE = 20;
 const API_URL = "https://wt.kpi.fei.tuke.sk/api/article";
@@ -9,6 +11,9 @@ opinionsHndlr.init();
 
 
 const welcomeOpinionsHndlr = new OpinionsHandlerMustache("opnFrm", "welcome-opinions", "template-opinions-welcome");
+
+const tripCalc = new TripCalculator("tripFrm", "tripResult", "template-trasa-vysledok");
+const carComparer = new CarComparer("cmpFrm", "cmpResult", "template-porovnanie-tabulka");
 
 const tmpl = id => document.getElementById(id).innerHTML;
 const show = (targetElm, html) => { document.getElementById(targetElm).innerHTML = html; };
@@ -21,6 +26,8 @@ export default [
     { hash: "article",  target: "router-view", getTemplate: createHtml4Article },
     { hash: "opinions", target: "router-view", getTemplate: createHtml4opinions },
     { hash: "addOpinion", target: "router-view", getTemplate: createHtml4addOpinion },
+    { hash: "trasa", target: "router-view", getTemplate: createHtml4Trip },
+    { hash: "porovnanie", target: "router-view", getTemplate: createHtml4Compare },
     { hash: "articles", target: "router-view", getTemplate: fetchAndDisplayArticles }
 ];
 
@@ -35,6 +42,18 @@ function createHtml4Article(targetElm, number) {
     const tpl = document.getElementById("template-article-" + parseInt(number));
     show(targetElm, tpl ? `<div class="rozlozenie">${tpl.innerHTML}</div>` : tmpl("template-notfound"));
     document.getElementById(targetElm).classList.toggle("siroke", Boolean(tpl));
+}
+
+
+function createHtml4Trip(targetElm) {
+    show(targetElm, tmpl("template-trasa"));
+    tripCalc.init();
+}
+
+
+function createHtml4Compare(targetElm, idA, idB) {
+    show(targetElm, tmpl("template-porovnanie"));
+    carComparer.init(idA, idB);
 }
 
 
