@@ -1,0 +1,70 @@
+{
+    "source": "Údaje výrobcov a katalógov (Porsche, ADAC, auto-data.net). Orientačné, líšia sa podľa verzie a modelového roka.",
+    "cars": [
+        {
+            "id": "porsche",
+            "name": "Porsche 911 GT3",
+            "variant": "992, PDK, WLTP",
+            "engine": "4,0 l atmosférický boxer, 6 valcov",
+            "powerKw": 375,
+            "powerPs": 510,
+            "accel": 3.4,
+            "topSpeed": 318,
+            "consumption": 12.9,
+            "weight": 1435,
+            "sourceUrl": "https://media.porsche.com/mediakit/911-gt3-touring-package/specifications/pdk/PAG-992-911GT3-TP-PDK-WLTP-EN.pdf"
+        },
+        {
+            "id": "gtr",
+            "name": "Nissan GT-R",
+            "variant": "R35, 570 k, spotreba podľa NEDC",
+            "engine": "3,8 l biturbo V6",
+            "powerKw": 419,
+            "powerPs": 570,
+            "accel": 2.8,
+            "topSpeed": 315,
+            "consumption": 11.8,
+            "weight": 1752,
+            "sourceUrl": "https://www.auto-data.net/en/nissan-gt-r-r35-facelift-2016-3.8-v6-570hp-awd-dct-25701"
+        },
+        {
+            "id": "huracan",
+            "name": "Lamborghini Huracán EVO",
+            "variant": "01/2019 – 02/2024, WLTP",
+            "engine": "5,2 l atmosférický V10",
+            "powerKw": 470,
+            "powerPs": 640,
+            "accel": 2.9,
+            "topSpeed": 325,
+            "consumption": 13.7,
+            "weight": 1422,
+            "sourceUrl": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lamborghini/huracan/1generation-facelift/296683/"
+        },
+        {
+            "id": "mustang",
+            "name": "Ford Mustang GT",
+            "variant": "Fastback 5.0 V8, od 09/2025, WLTP",
+            "engine": "5,0 l atmosférický V8",
+            "powerKw": 328,
+            "powerPs": 446,
+            "accel": 5.3,
+            "topSpeed": 250,
+            "consumption": 12.0,
+            "weight": 1808,
+            "sourceUrl": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/mustang/2generation/350322/"
+        },
+        {
+            "id": "ferrari",
+            "name": "Ferrari F8 Tributo",
+            "variant": "09/2019 – 04/2023, WLTP",
+            "engine": "3,9 l biturbo V8",
+            "powerKw": 530,
+            "powerPs": 720,
+            "accel": 2.9,
+            "topSpeed": 340,
+            "consumption": 12.8,
+            "weight": 1435,
+            "sourceUrl": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ferrari/f8/1generation/304745/"
+        }
+    ]
+}
