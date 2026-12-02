@@ -1,4 +1,6 @@
 
+import { fetchOpinions, saveOpinion } from "./firebase.js";
+
 export default class OpinionsHandler {
 
     /**
@@ -19,33 +21,35 @@ export default class OpinionsHandler {
     }
 
     init() {
-        this.opinions = this.loadOpinions();
-    }
-
-    // ---------- localStorage ----------
-
-    loadOpinions() {
-        try {
-            const stored = localStorage.getItem(this.storageKey);
-            return stored ? JSON.parse(stored) : [];
-        } catch (e) {
-            console.error("Uložené názory sa nepodarilo načítať:", e);
-            return [];
-        }
-    }
-
-    saveOpinions() {
-        localStorage.setItem(this.storageKey, JSON.stringify(this.opinions));
+        this.opinions = [];
     }
 
     // ---------- zobrazenie ----------
 
-    showOpinions() {
-        this.opinions = this.loadOpinions();
-        const elm = this.opinionsElm;
-        if (elm) {
-            elm.innerHTML = this.opinionArray2html(this.opinions);
+    async showOpinions() {
+        const hash = window.location.hash;
+        const loadingElm = this.opinionsElm;
+        if (loadingElm) {
+            loadingElm.innerHTML = '<p class="odsek">Načítavam názory…</p>';
         }
+
+        let opinions = null;
+        try {
+            opinions = await fetchOpinions();
+        } catch (e) {
+            console.error("Názory sa nepodarilo načítať:", e);
+        }
+
+        // ak medzitým používateľ odišiel na inú stránku, nič neprepisuj
+        if (window.location.hash !== hash) return;
+
+        const elm = this.opinionsElm;
+        if (!elm) return;
+
+        this.opinions = opinions || [];
+        elm.innerHTML = opinions
+            ? this.opinionArray2html(opinions)
+            : '<p class="odsek">Názory sa nepodarilo načítať.</p>';
     }
 
     opinion2view(opinion) {
@@ -105,9 +109,10 @@ export default class OpinionsHandler {
     }
 
 
-    processOpnFrmData(event) {
+    async processOpnFrmData(event) {
         event.preventDefault();
         const f = event.target;
+        const button = f.querySelector('[type="submit"]');
 
         const newOpinion = {
             name: f.elements["meno"].value.trim(),
@@ -117,13 +122,17 @@ export default class OpinionsHandler {
             drive: f.elements["pohon"].value,
             comment: f.elements["komentar"].value.trim(),
             willReturn: f.elements["vratim"].checked,
-            created: new Date()
+            created: Date.now()
         };
 
-        this.opinions = this.loadOpinions();
-        this.opinions.push(newOpinion);
-        this.saveOpinions();
-
-        window.location.hash = "opinions";
+        try {
+            if (button) button.disabled = true;
+            await saveOpinion(newOpinion);
+            window.location.hash = "opinions";
+        } catch (e) {
+            console.error(e);
+            alert("Názor sa nepodarilo odoslať. Skús to znova.");
+            if (button) button.disabled = false;
+        }
     }
 }

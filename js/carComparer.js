@@ -22,7 +22,7 @@ export default class CarComparer {
         this.cars = [];
     }
 
-    /** Volá sa po vložení šablóny; idA a idB sú voliteľné parametre z adresy. */
+
     init(idA, idB) {
         this.form = document.getElementById(this.formElmId);
         this.resultElm = document.getElementById(this.resultElmId);
