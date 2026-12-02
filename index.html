@@ -792,6 +792,7 @@
 
                 <label for="emailElm">E-mail</label>
                 <input type="email" id="emailElm" name="email" placeholder="meno@example.com" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Zadaj e-mail s bodkou v doméne, napr. meno@gmail.com">
+
                 <label for="urlElm">Fotka tvojho auta (URL, nepovinné)</label>
                 <input type="url" id="urlElm" name="obrazok" placeholder="https://...">
 
@@ -837,10 +838,18 @@
             <p class="meta">autor: {{author}}</p>
         </section>
         {{/articles}}
-        <p class="strankovanie">
-            {{#prevPage}}<a href="#articles/{{prevPage}}">&laquo; Predchádzajúca (Previous)</a>{{/prevPage}}
-            {{#nextPage}}<a href="#articles/{{nextPage}}">Ďalšia (Next) &raquo;</a>{{/nextPage}}
-        </p>
+        <nav class="strankovanie" aria-label="Stránkovanie článkov">
+            {{#prevPage}}<a href="#articles/{{prevPage}}" class="strankovanie-sipka predch">&laquo; Predchádzajúca</a>{{/prevPage}}
+            {{^prevPage}}<span class="strankovanie-sipka predch"></span>{{/prevPage}}
+            <span class="strankovanie-cisla">
+                {{#pages}}
+                {{#current}}<span class="strankovanie-cislo aktualna" aria-current="page">{{number}}</span>{{/current}}
+                {{^current}}<a href="#articles/{{number}}" class="strankovanie-cislo">{{number}}</a>{{/current}}
+                {{/pages}}
+            </span>
+            {{#nextPage}}<a href="#articles/{{nextPage}}" class="strankovanie-sipka dalsia">Ďalšia &raquo;</a>{{/nextPage}}
+            {{^nextPage}}<span class="strankovanie-sipka dalsia"></span>{{/nextPage}}
+        </nav>
     </script>
 
     <script id="template-articles-error" type="text/template">

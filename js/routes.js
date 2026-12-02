@@ -67,6 +67,17 @@ function createHtml4addOpinion(targetElm) {
     opinionsHndlr.bindForm();
 }
 
+
+function pageWindow(current, pageCount, size = 3) {
+    const first = Math.max(1, Math.min(current - 1, pageCount - size + 1));
+    const last = Math.min(pageCount, first + size - 1);
+    const pages = [];
+    for (let n = first; n <= last; n++) {
+        pages.push({ number: n, current: n === current });
+    }
+    return pages;
+}
+
 function fetchAndDisplayArticles(targetElm, page) {
     page = Math.max(1, parseInt(page) || 1);
     const offset = (page - 1) * PAGE_SIZE;
@@ -98,7 +109,7 @@ function fetchAndDisplayArticles(targetElm, page) {
         const totalCount = known ? data.meta.totalCount : offset + articles.length;
         const pageCount = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
-        const view = { articles, currPage: page, pageCount, totalCount };
+        const view = { articles, currPage: page, pageCount, totalCount, pages: pageWindow(page, pageCount) };
         if (page > 1) view.prevPage = page - 1;
 
         if (known ? page < pageCount : articles.length === PAGE_SIZE) view.nextPage = page + 1;

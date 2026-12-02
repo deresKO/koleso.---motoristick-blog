@@ -1022,16 +1022,53 @@ img, svg {
     margin-bottom: 0.25rem;
 }
 
-/* ---------- SPA: stránkovanie ---------- */
+/* ----------stránkovanie ---------- */
 .strankovanie {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
     margin: 1.25rem 0;
 }
 
-.strankovanie a:only-child:first-child {
-    margin-left: 0;
+.strankovanie-cisla {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.strankovanie-sipka {
+    width: 9em;
+}
+
+.strankovanie-sipka.predch {
+    text-align: right;
+}
+
+.strankovanie-sipka.dalsia {
+    text-align: left;
+}
+
+.strankovanie-cislo {
+    min-width: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    border: 0.125rem solid var(--zlta);
+    border-radius: 0.375rem;
+    color: var(--biela);
+    text-decoration: none;
+}
+
+a.strankovanie-cislo:hover,
+a.strankovanie-cislo:focus-visible {
+    background: var(--zlta);
+    color: var(--modra);
+}
+
+.strankovanie-cislo.aktualna {
+    background: var(--zlta);
+    color: var(--modra);
+    font-weight: 700;
 }
 
 /* ---------- článok o športových autách: zvuk motora + vibrovanie karty ---------- */
