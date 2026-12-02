@@ -791,8 +791,7 @@
                 <input type="text" id="nameElm" name="meno" maxlength="50" placeholder="Ako sa voláš?" required>
 
                 <label for="emailElm">E-mail</label>
-                <input type="email" id="emailElm" name="email" placeholder="meno@example.com" required>
-
+                <input type="email" id="emailElm" name="email" placeholder="meno@example.com" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Zadaj e-mail s bodkou v doméne, napr. meno@gmail.com">
                 <label for="urlElm">Fotka tvojho auta (URL, nepovinné)</label>
                 <input type="url" id="urlElm" name="obrazok" placeholder="https://...">
 
