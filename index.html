@@ -843,8 +843,11 @@
             {{^prevPage}}<span class="strankovanie-sipka predch"></span>{{/prevPage}}
             <span class="strankovanie-cisla">
                 {{#pages}}
+                {{#dots}}<span class="strankovanie-bodky" aria-hidden="true">&hellip;</span>{{/dots}}
+                {{^dots}}
                 {{#current}}<span class="strankovanie-cislo aktualna" aria-current="page">{{number}}</span>{{/current}}
                 {{^current}}<a href="#articles/{{number}}" class="strankovanie-cislo">{{number}}</a>{{/current}}
+                {{/dots}}
                 {{/pages}}
             </span>
             {{#nextPage}}<a href="#articles/{{nextPage}}" class="strankovanie-sipka dalsia">Ďalšia &raquo;</a>{{/nextPage}}

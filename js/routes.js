@@ -68,14 +68,27 @@ function createHtml4addOpinion(targetElm) {
 }
 
 
-function pageWindow(current, pageCount, size = 3) {
-    const first = Math.max(1, Math.min(current - 1, pageCount - size + 1));
-    const last = Math.min(pageCount, first + size - 1);
-    const pages = [];
-    for (let n = first; n <= last; n++) {
-        pages.push({ number: n, current: n === current });
-    }
-    return pages;
+/**
+ * Čísla strán so skrátením: prvá, posledná a okolie aktuálnej strany, medzery sú "…".
+ * Napr. 1 … 9 [10] 11 … 50. Ak by "…" nahrádzalo len jednu stranu, zobrazí sa tá strana.
+ */
+function pageWindow(current, pageCount) {
+    const wanted = new Set([1, pageCount, current - 1, current, current + 1]);
+    const numbers = [...wanted].filter(n => n >= 1 && n <= pageCount).sort((a, b) => a - b);
+
+    const items = [];
+    numbers.forEach((n, i) => {
+        if (i > 0) {
+            const gap = n - numbers[i - 1];
+            if (gap === 2) {
+                items.push({ number: n - 1, current: false, dots: false });
+            } else if (gap > 2) {
+                items.push({ dots: true, current: false });
+            }
+        }
+        items.push({ number: n, current: n === current, dots: false });
+    });
+    return items;
 }
 
 function fetchAndDisplayArticles(targetElm, page) {
