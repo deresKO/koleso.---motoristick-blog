@@ -1055,6 +1055,35 @@ img, svg {
     text-align: left;
 }
 
+/* úzky displej: len « aktuálna » */
+@media (max-width: 680px) {
+    .strankovanie {
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+    }
+
+    .strankovanie-cisla > .strankovanie-cislo:not(.aktualna),
+    .strankovanie-bodky,
+    .sipka-text {
+        display: none;
+    }
+
+    .strankovanie-sipka,
+    .strankovanie-sipka.predch,
+    .strankovanie-sipka.dalsia {
+        box-sizing: border-box;
+        width: 3rem;
+        padding: 0.5rem 0;
+        text-align: center;
+        border: 0.125rem solid var(--zlta);
+        border-radius: 0.375rem;
+    }
+
+    .strankovanie-sipka:empty {
+        visibility: hidden;
+    }
+}
+
 .strankovanie-cislo {
     min-width: 2.5rem;
     padding: 0.5rem 0.75rem;

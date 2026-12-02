@@ -839,7 +839,7 @@
         </section>
         {{/articles}}
         <nav class="strankovanie" aria-label="Stránkovanie článkov">
-            {{#prevPage}}<a href="#articles/{{prevPage}}" class="strankovanie-sipka predch">&laquo; Predchádzajúca</a>{{/prevPage}}
+            {{#prevPage}}<a href="#articles/{{prevPage}}" class="strankovanie-sipka predch" aria-label="Predchádzajúca strana">&laquo;<span class="sipka-text"> Predchádzajúca</span></a>{{/prevPage}}
             {{^prevPage}}<span class="strankovanie-sipka predch"></span>{{/prevPage}}
             <span class="strankovanie-cisla">
                 {{#pages}}
@@ -850,7 +850,7 @@
                 {{/dots}}
                 {{/pages}}
             </span>
-            {{#nextPage}}<a href="#articles/{{nextPage}}" class="strankovanie-sipka dalsia">Ďalšia &raquo;</a>{{/nextPage}}
+            {{#nextPage}}<a href="#articles/{{nextPage}}" class="strankovanie-sipka dalsia" aria-label="Ďalšia strana"><span class="sipka-text">Ďalšia </span>&raquo;</a>{{/nextPage}}
             {{^nextPage}}<span class="strankovanie-sipka dalsia"></span>{{/nextPage}}
         </nav>
     </script>
