@@ -1,6 +1,7 @@
 import OpinionsHandlerMustache from "./opinionsHandlerMustache.js";
 import TripCalculator from "./tripCalculator.js";
 import CarComparer from "./carComparer.js";
+import { fillAuthorName } from "./auth.js";
 
 const PAGE_SIZE = 20;
 const API_URL = "https://wt.kpi.fei.tuke.sk/api/article";
@@ -65,6 +66,7 @@ function createHtml4opinions() {
 function createHtml4addOpinion(targetElm) {
     show(targetElm, tmpl("template-addOpinion"));
     opinionsHndlr.bindForm();
+    fillAuthorName();
 }
 
 

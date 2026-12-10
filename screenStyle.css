@@ -1328,3 +1328,57 @@ a.strankovanie-cislo:focus-visible {
     font-weight: 500;
     color: var(--zlta);
 }
+
+/* ---------- prihlásenie cez Google (v menu vpravo) ---------- */
+.auth {
+    margin-left: auto;
+    margin-right: clamp(0.6rem, 1.6vw, 1.5625rem);
+    display: flex;
+    align-items: flex-start;
+}
+
+.auth-user {
+    display: flex;
+    align-items: flex-start;
+}
+
+.auth-user[hidden],
+.auth-btn[hidden] {
+    display: none;
+}
+
+.auth-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.auth-name {
+    margin-top: 0.8125rem;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.85rem, 1.15vw, 1rem);
+    font-weight: 600;
+    color: #000;
+}
+
+@media (max-width: 48em) {
+    .auth {
+        margin-left: 1.25rem;
+        margin-right: 0;
+        margin-top: 0;
+    }
+
+    .auth-name {
+        margin-top: 0.9375rem;
+        max-width: 12rem;
+    }
+
+    .auth-user {
+        flex-wrap: wrap;
+    }
+}
