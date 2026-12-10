@@ -7,12 +7,22 @@ export function getUserName() {
     return currentUser && currentUser.displayName ? currentUser.displayName : "";
 }
 
-/** Ak je používateľ prihlásený, doplní jeho meno do poľa "Meno" vo formulári názoru. */
+/** E-mail prihláseného používateľa (alebo prázdny reťazec). */
+export function getUserEmail() {
+    return currentUser && currentUser.email ? currentUser.email : "";
+}
+
+/** Ak je používateľ prihlásený, doplní jeho meno a e-mail do formulára názoru. */
 export function fillAuthorName() {
-    const input = document.getElementById("nameElm");
+    const nameInput = document.getElementById("nameElm");
+    const emailInput = document.getElementById("emailElm");
     const name = getUserName();
-    if (input && name) {
-        input.value = name;
+    const email = getUserEmail();
+    if (nameInput && name) {
+        nameInput.value = name;
+    }
+    if (emailInput && email) {
+        emailInput.value = email;
     }
 }
 
@@ -55,16 +65,21 @@ export function initAuth() {
 
     onUserChange(user => {
         const previousName = getUserName();
+        const previousEmail = getUserEmail();
         currentUser = user;
         updateMenu();
 
         if (user) {
             fillAuthorName();
         } else {
-            // po odhlásení vyčisti meno, ktoré sa doplnilo automaticky
-            const input = document.getElementById("nameElm");
-            if (input && previousName && input.value === previousName) {
-                input.value = "";
+            // po odhlásení vyčisti meno a e-mail, ktoré sa doplnili automaticky
+            const nameInput = document.getElementById("nameElm");
+            if (nameInput && previousName && nameInput.value === previousName) {
+                nameInput.value = "";
+            }
+            const emailInput = document.getElementById("emailElm");
+            if (emailInput && previousEmail && emailInput.value === previousEmail) {
+                emailInput.value = "";
             }
         }
     });
