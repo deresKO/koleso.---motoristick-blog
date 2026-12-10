@@ -860,7 +860,7 @@ img, svg {
     margin-top: 0.5rem;
 }
 
-.formular input[type="text"], .formular input[type="email"], .formular input[type="url"], .formular textarea, .formular select {
+.formular input[type="text"], .formular input[type="email"], .formular input[type="password"], .formular input[type="url"], .formular textarea, .formular select {
     --znacka: var(--zlta);
     font: inherit;
     padding: 0.75rem 2.5rem 0.75rem 0.875rem;
@@ -974,7 +974,7 @@ img, svg {
 }
 
 
-.tlacidla button[type="reset"] {
+.tlacidla button[type="reset"], .tlacidla button[type="button"] {
     padding: 0.5rem 0;
     background: none;
     color: var(--biela);
@@ -985,7 +985,7 @@ img, svg {
     transition: color 0.25s ease;
 }
 
-.tlacidla button[type="reset"]:hover, .tlacidla button[type="reset"]:focus-visible {
+.tlacidla button[type="reset"]:hover, .tlacidla button[type="reset"]:focus-visible, .tlacidla button[type="button"]:hover, .tlacidla button[type="button"]:focus-visible {
     color: #f85149;
     text-decoration-line: line-through;
 }
@@ -1417,36 +1417,57 @@ a.strankovanie-cislo:focus-visible {
 /* ---------- dialóg prihlásenia ---------- */
 .auth-dialog {
     border: 0;
-    border-radius: 0.75rem;
-    padding: 1.25rem 1.5rem;
+    padding: 0;
+    background: transparent;
     width: min(26rem, 92vw);
-    background: var(--biela);
-    color: var(--modra);
+    max-height: 92vh;
+    overflow: visible;
+    inset: 0;
+    margin: auto;
 }
 
 .auth-dialog::backdrop {
-    background: rgba(15, 27, 36, 0.6);
+    background: rgba(15, 27, 36, 0.7);
 }
 
-.auth-dialog[open] {
-    display: block;
+.auth-dialog .formular {
+    margin: 0;
+    padding: 1.5rem;
+}
+
+.auth-dialog [hidden] {
+    display: none;
 }
 
 .auth-error {
     margin: 0.5rem 0 0;
-    color: #b3261e;
+    padding: 0.5rem 0.75rem;
+    background: #f8d7da;
+    color: #842029;
+    border-radius: 0.375rem;
     font-weight: 600;
 }
 
-.auth-error[hidden] {
-    display: none;
+.auth-alt {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
 }
 
-.auth-alt {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin: 1rem 0 0;
+.auth-google {
+    font: inherit;
+    cursor: pointer;
+    padding: 0.7rem 1rem;
+    background: var(--biela);
+    color: var(--modra);
+    font-weight: 600;
+    border: 0;
+    border-radius: 0.375rem 1.25rem 0.375rem 1.25rem;
+    transition: background-color 0.25s ease;
+}
+
+.auth-google:hover, .auth-google:focus-visible {
+    background: var(--zlta);
 }
 
 .auth-link {
@@ -1454,12 +1475,14 @@ a.strankovanie-cislo:focus-visible {
     border: 0;
     padding: 0;
     font: inherit;
-    text-align: left;
-    color: var(--modra);
+    font-weight: 200;
+    text-align: center;
+    color: var(--biela);
     text-decoration: underline;
+    text-underline-offset: 0.35em;
     cursor: pointer;
 }
 
-.auth-dialog [hidden] {
-    display: none;
+.auth-link:hover, .auth-link:focus-visible {
+    color: var(--zlta);
 }
