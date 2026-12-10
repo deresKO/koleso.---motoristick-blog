@@ -3,7 +3,8 @@ import {
     getFirestore, collection, addDoc, getDocs, query, orderBy
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+    createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
@@ -32,11 +33,23 @@ export function saveOpinion(opinion) {
 }
 
 
-// ---------- prihlasovanie cez Google ----------
+// ---------- prihlasovanie (Google aj e-mail + heslo) ----------
 
 /** Otvorí okno na prihlásenie cez Google účet. */
 export function loginWithGoogle() {
     return signInWithPopup(auth, new GoogleAuthProvider());
+}
+
+/** Prihlási používateľa e-mailom a heslom. */
+export function loginWithEmail(email, password) {
+    return signInWithEmailAndPassword(auth, email, password);
+}
+
+/** Zaregistruje nový účet a uloží zadané meno ako celé meno (displayName). */
+export async function registerWithEmail(name, email, password) {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(cred.user, { displayName: name });
+    return cred.user;
 }
 
 /** Odhlási používateľa. */

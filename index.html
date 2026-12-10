@@ -46,7 +46,29 @@
                         <a href="#addOpinion" class="clanok">Pridať názor</a>
                         <a href="#kontakt" class="clanok">Kontakt</a>
                         <div class="auth" id="auth-box">
-                            <button type="button" id="btn-login" class="clanok auth-btn" title="Prihlásiť sa cez Google účet">Prihlásiť sa</button>
+                            <svg class="garaz" id="garaz" viewBox="0 0 40 36" width="34" height="31" role="img" aria-label="Garáž zatvorená, nie si prihlásený">
+                                <defs><clipPath id="garaz-otvor"><rect x="10" y="19" width="20" height="15"/></clipPath></defs>
+                                <polygon points="2,17 20,3 38,17" fill="#0F1B24"/>
+                                <rect x="5" y="16" width="30" height="18" fill="#0F1B24"/>
+                                <rect x="10" y="19" width="20" height="15" fill="#2a3b48"/>
+                                <g class="garaz-auto" fill="#FFC20E">
+                                    <rect x="13" y="26" width="14" height="5" rx="1.5"/>
+                                    <rect x="15" y="23" width="10" height="4" rx="1.5"/>
+                                    <circle cx="16.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
+                                    <circle cx="23.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
+                                </g>
+                                <g clip-path="url(#garaz-otvor)">
+                                    <g class="garaz-dvere">
+                                        <rect x="10" y="19" width="20" height="15" fill="#F2F5F7"/>
+                                        <g stroke="#0F1B24" stroke-width="1">
+                                            <line x1="10" y1="23.5" x2="30" y2="23.5"/>
+                                            <line x1="10" y1="28" x2="30" y2="28"/>
+                                            <line x1="10" y1="32.5" x2="30" y2="32.5"/>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                            <button type="button" id="btn-login" class="clanok auth-btn" title="Prihlásiť sa">Prihlásiť sa</button>
                             <span id="auth-user" class="auth-user" hidden>
                                 <span id="auth-name" class="auth-name"></span>
                                 <button type="button" id="btn-logout" class="clanok auth-btn">Odhlásiť</button>
@@ -79,6 +101,33 @@
             </div>
         </div>
     </footer>
+
+
+    <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
+        <form id="auth-form" class="formular" novalidate>
+            <h2 id="auth-title">Prihlásenie</h2>
+
+            <label for="auth-meno" id="auth-meno-lbl" hidden>Používateľské meno</label>
+            <input type="text" id="auth-meno" name="meno" maxlength="50" autocomplete="nickname" placeholder="Ako ťa máme volať?" hidden>
+
+            <label for="auth-email">E-mail</label>
+            <input type="email" id="auth-email" name="email" autocomplete="email" placeholder="meno@example.com" required>
+
+            <label for="auth-heslo">Heslo</label>
+            <input type="password" id="auth-heslo" name="heslo" minlength="6" autocomplete="current-password" placeholder="aspoň 6 znakov" required>
+
+            <p id="auth-error" class="auth-error" role="alert" hidden></p>
+
+            <div class="tlacidla">
+                <button type="submit" id="auth-submit">Prihlásiť sa</button>
+                <button type="button" id="auth-cancel">Zrušiť</button>
+            </div>
+            <p class="auth-alt">
+                <button type="button" id="auth-google" class="auth-link">Pokračovať cez Google</button>
+                <button type="button" id="auth-switch" class="auth-link">Nemáš účet? Zaregistruj sa</button>
+            </p>
+        </form>
+    </dialog>
 
     <!-- ===== Šablóny pre dynamicky vkladané HTML ===== -->
     <script id="template-welcome" type="text/template">
@@ -768,7 +817,7 @@
 
     <script id="template-ochrana" type="text/template">
         <h1>Ochrana súkromia</h1>
-        <p class="odsek">Blog nepoužíva cookies. Ak pridáš názor, uložíme ním zadané údaje (meno, komentár a prípadne e-mail a odkaz na obrázok) do databázy Google Firebase Firestore a zobrazia sa verejne ostatným návštevníkom. Na odstránenie svojho názoru napíš na kontaktný e-mail. V článkoch sú vložené videá z YouTube (cez doménu youtube-nocookie.com) a prehrávač hudby zo Spotify; tieto služby môžu po spustení prehrávania ukladať vlastné údaje o používateľovi.</p>
+        <p class="odsek">Blog nepoužíva cookies. Ak pridáš názor, uložíme ním zadané údaje (meno, komentár a prípadne e-mail a odkaz na obrázok) do databázy Google Firebase Firestore a zobrazia sa verejne ostatným návštevníkom. Ak sa zaregistruješ alebo prihlásiš (e-mailom a heslom alebo cez Google), spracuje služba Google Firebase Authentication tvoj e-mail, meno a heslo (heslo sa ukladá len v zašifrovanej podobe a blog ho nevidí); tieto údaje slúžia len na prihlásenie a na automatické doplnenie mena a e-mailu do formulára. Prihlásenie si prehliadač pamätá v lokálnom úložisku, nie v cookies. Svoj účet môžeš nechať odstrániť e-mailom na kontaktnú adresu. Na odstránenie svojho názoru napíš na kontaktný e-mail. V článkoch sú vložené videá z YouTube (cez doménu youtube-nocookie.com) a prehrávač hudby zo Spotify; tieto služby môžu po spustení prehrávania ukladať vlastné údaje o používateľovi.</p>
         <p class="odsek"><a href="#welcome" class="spat">&larr; Späť na hlavnú stránku</a></p>
     
     </script>
