@@ -1,11 +1,15 @@
 import OpinionsHandlerMustache from "./opinionsHandlerMustache.js";
 import TripCalculator from "./tripCalculator.js";
 import CarComparer from "./carComparer.js";
-import { fillAuthorName } from "./auth.js";
+import { fillAuthorName, getUserName } from "./auth.js";
 import { showMyProfile, showUserProfile, showUsers } from "./profiles.js";
 
+import ArticleFormsHandler from "./articleFormsHandler.js";
+import { request, BLOG_TAG, articlePath, validId, pageNumber, listPath, ownArticle, publicTags, safeUrl, safeArticleHtml } from "./articleApi.js";
+
 const PAGE_SIZE = 20;
-const API_URL = "https://wt.kpi.fei.tuke.sk/api/article";
+const COMMENT_SIZE = 10;
+const articleForms = new ArticleFormsHandler(BLOG_TAG);
 
 
 const opinionsHndlr = new OpinionsHandlerMustache("opnFrm", "router-view", "template-opinions");
@@ -25,7 +29,10 @@ export default [
     { hash: "welcome",  target: "router-view", getTemplate: createHtml4Welcome },
     { hash: "kontakt",  target: "router-view", getTemplate: t => show(t, tmpl("template-kontakt")) },
     { hash: "ochrana",  target: "router-view", getTemplate: t => show(t, tmpl("template-ochrana")) },
-    { hash: "article",  target: "router-view", getTemplate: createHtml4Article },
+    { hash: "article",  target: "router-view", getTemplate: routeArticle },
+    { hash: "artEdit", target: "router-view", getTemplate: editArticle },
+    { hash: "artDelete", target: "router-view", getTemplate: deleteArticle },
+    { hash: "artInsert", target: "router-view", getTemplate: insertArticle },
     { hash: "opinions", target: "router-view", getTemplate: createHtml4opinions },
     { hash: "addOpinion", target: "router-view", getTemplate: createHtml4addOpinion },
     { hash: "trasa", target: "router-view", getTemplate: createHtml4Trip },
@@ -97,46 +104,186 @@ function pageWindow(current, pageCount) {
     return items;
 }
 
-function fetchAndDisplayArticles(targetElm, page) {
-    page = Math.max(1, parseInt(page) || 1);
-    const offset = (page - 1) * PAGE_SIZE;
-    const url = `${API_URL}?max=${PAGE_SIZE}&offset=${offset}`;
+function render(target, template, view) {
+    show(target, Mustache.render(tmpl(template), view));
+}
 
-    show(targetElm, '<p class="odsek">Načítavam články…</p>');
+function articleError(target, error, backLink = "#articles/1") {
+    render(target, "template-articles-error", { errMessage: error.message, backLink });
+}
 
-    function showError(message) {
-        show(targetElm, Mustache.render(tmpl("template-articles-error"), { errMessage: message }));
-    }
+function loading(target, text = "Načítavam…") {
+    render(target, "template-message", { title: text, text: "" });
+}
 
-    const ajax = new XMLHttpRequest();
+function detailLink(id, page, commentPage = 1) {
+    return `#article/${id}/${page}/${commentPage}`;
+}
 
-    ajax.addEventListener("load", function () {
-        if (this.status !== 200) {
-            showError(`Server odpovedal chybou ${this.status} (${this.statusText}).`);
-            return;
-        }
-        let data;
-        try {
-            data = JSON.parse(this.responseText);
-        } catch (e) {
-            showError("Odpoveď servera sa nepodarilo spracovať.");
-            return;
-        }
+function routeArticle(target, id, page, commentPage) {
+    // Staré lokálne články #article/1 až #article/7 zostávajú nezmenené.
+    // Články zo servera majú navyše číslo strany zoznamu a strany komentárov.
+    if (page === undefined) return createHtml4Article(target, id);
+    return fetchAndDisplayArticleDetail(target, id, page, commentPage);
+}
 
-        const articles = data.articles || [];
-        const known = data.meta && Number.isFinite(data.meta.totalCount);
-        const totalCount = known ? data.meta.totalCount : offset + articles.length;
+async function fetchAndDisplayArticles(target, requestedPage) {
+    const page = pageNumber(requestedPage);
+    const hash = window.location.hash;
+    const active = () => window.location.hash === hash;
+    loading(target, "Načítavam články…");
+    try {
+        const data = await request("GET", listPath(page, PAGE_SIZE));
+        if (!active()) return;
+        const articles = Array.isArray(data.articles) ? data.articles.filter(a => validId(a.id) && ownArticle(a)) : [];
+        const total = Number(data.meta?.totalCount);
+        const known = Number.isFinite(total) && total >= 0;
+        const totalCount = known ? total : (page - 1) * PAGE_SIZE + articles.length;
         const pageCount = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+        if (known && page > pageCount) { window.location.hash = `#articles/${pageCount}`; return; }
 
-        const view = { articles, currPage: page, pageCount, totalCount, pages: pageWindow(page, pageCount) };
-        if (page > 1) view.prevPage = page - 1;
+        // Úloha 4: zoznam neobsahuje content, preto vyžiadame detail každého článku.
+        const details = await Promise.all(articles.map(async article => {
+            const base = { ...article, detailLink: detailLink(article.id, page) };
+            try {
+                const detail = await request("GET", articlePath(article.id));
+                return { ...base, contentHtml: safeArticleHtml(detail.content) };
+            } catch {
+                return { ...base, contentUnavailable: true };
+            }
+        }));
+        if (!active()) return;
+        render(target, "template-articles", {
+            articles: details, currPage: page, pageCount, totalCount, pages: pageWindow(page, pageCount),
+            prevPage: page > 1 ? page - 1 : null,
+            nextPage: (known ? page < pageCount : articles.length === PAGE_SIZE) ? page + 1 : null
+        });
+    } catch (error) { if (active()) articleError(target, error); }
+}
 
-        if (known ? page < pageCount : articles.length === PAGE_SIZE) view.nextPage = page + 1;
+async function fetchAndDisplayArticleDetail(target, id, requestedPage, requestedCommentPage) {
+    const page = pageNumber(requestedPage);
+    const commentPage = pageNumber(requestedCommentPage);
+    const hash = window.location.hash;
+    const active = () => window.location.hash === hash;
+    loading(target, "Načítavam článok…");
+    try {
+        const article = await request("GET", articlePath(id));
+        if (!active()) return;
+        if (!ownArticle(article)) throw new Error("Tento článok nepatrí do blogu koleso.");
+        render(target, "template-article", {
+            ...article, contentHtml: safeArticleHtml(article.content), imageLink: safeUrl(article.imageLink),
+            tagsText: publicTags(article), backLink: `#articles/${page}`,
+            editLink: `#artEdit/${id}/${page}/${commentPage}`,
+            deleteLink: `#artDelete/${id}/${page}/${commentPage}`
+        });
+        await loadArticleComments(id, page, commentPage, active);
+    } catch (error) { if (active()) articleError(target, error, `#articles/${page}`); }
+}
 
-        show(targetElm, Mustache.render(tmpl("template-articles"), view));
+async function loadArticleComments(id, page, commentPage, active) {
+    const target = document.getElementById("article-comments");
+    if (!target) return;
+    try {
+        const url = articlePath(id) + "/comment";
+        const data = await request("GET", `${url}?max=${COMMENT_SIZE}&offset=${(commentPage - 1) * COMMENT_SIZE}`);
+        if (!active() || !target.isConnected) return;
+        const comments = Array.isArray(data.comments) ? data.comments : [];
+        const total = Number(data.meta?.totalCount);
+        const totalCount = Number.isFinite(total) ? total : (commentPage - 1) * COMMENT_SIZE + comments.length;
+        const pageCount = Math.max(1, Math.ceil(totalCount / COMMENT_SIZE));
+        if (commentPage > pageCount) { window.location.hash = detailLink(id, page, pageCount); return; }
+        const formatDate = value => {
+            const date = new Date(value);
+            return value && !Number.isNaN(date.getTime()) ? date.toLocaleString("sk-SK") : "";
+        };
+        target.innerHTML = Mustache.render(tmpl("template-article-comments"), {
+            comments: comments.map(c => ({ ...c, date: formatDate(c.dateCreated) })),
+            totalCount, pageCount, commentPage, author: getUserName(),
+            prevLink: commentPage > 1 ? detailLink(id, page, commentPage - 1) : null,
+            nextLink: commentPage < pageCount ? detailLink(id, page, commentPage + 1) : null
+        });
+        const form = target.querySelector("#article-comment-form");
+        const button = target.querySelector("#show-comment-form");
+        button.addEventListener("click", () => {
+            form.hidden = false; button.hidden = true; form.elements.author.focus();
+        });
+        form.querySelector("[data-cancel-comment]").addEventListener("click", () => { form.hidden = true; button.hidden = false; });
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const submit = form.querySelector('button[type="submit"]');
+            const status = form.querySelector("[data-comment-status]");
+            if (submit.disabled || !form.reportValidity()) return;
+            const author = form.elements.author.value.trim();
+            const text = form.elements.text.value.trim();
+            if (!author || !text) { status.textContent = "Vyplň meno a komentár."; return; }
+            submit.disabled = true;
+            status.textContent = "Odosielam komentár…";
+            try {
+                await request("POST", url, { author, text });
+                if (active() && target.isConnected) {
+                    await loadArticleComments(id, page, commentPage, active);
+                    if (active() && target.isConnected) {
+                        const resultStatus = target.querySelector("[data-comments-notice]");
+                        if (resultStatus) resultStatus.textContent = "Komentár bol pridaný.";
+                    }
+                }
+            } catch (error) { status.textContent = error.message; }
+            finally { submit.disabled = false; }
+        });
+    } catch (error) {
+        if (active() && target.isConnected) target.textContent = "Komentáre sa nepodarilo načítať: " + error.message;
+    }
+}
+
+function showArticleForm(target, article, page, commentPage = 1) {
+    const id = article?.id;
+    render(target, "template-article-form", {
+        ...article, tags: article ? publicTags(article) : "", author: article?.author || getUserName(),
+        formTitle: id ? "Upraviť článok" : "Pridať článok",
+        backLink: id ? detailLink(id, page, commentPage) : `#articles/${page}`
     });
+    articleForms.assignFormAndArticle(document.getElementById("articleForm"), id, saved => {
+        window.location.hash = validId(saved?.id || id) ? detailLink(saved?.id || id, page, commentPage) : `#articles/${page}`;
+    });
+}
 
-    ajax.addEventListener("error", () => showError("Server sa nepodarilo kontaktovať. Skontroluj pripojenie."));
-    ajax.open("GET", url, true);
-    ajax.send();
+function insertArticle(target, requestedPage) {
+    showArticleForm(target, null, pageNumber(requestedPage));
+}
+
+async function editArticle(target, id, requestedPage, requestedCommentPage) {
+    const page = pageNumber(requestedPage), commentPage = pageNumber(requestedCommentPage);
+    const hash = window.location.hash;
+    loading(target);
+    try {
+        const article = await request("GET", articlePath(id));
+        if (window.location.hash !== hash) return;
+        if (!ownArticle(article)) throw new Error("Upravovať možno iba články tohto blogu.");
+        showArticleForm(target, article, page, commentPage);
+    } catch (error) { if (window.location.hash === hash) articleError(target, error, `#articles/${page}`); }
+}
+
+async function deleteArticle(target, id, requestedPage, requestedCommentPage) {
+    const page = pageNumber(requestedPage), commentPage = pageNumber(requestedCommentPage);
+    const hash = window.location.hash;
+    loading(target);
+    try {
+        const article = await request("GET", articlePath(id));
+        if (window.location.hash !== hash) return;
+        if (!ownArticle(article)) throw new Error("Vymazať možno iba články tohto blogu.");
+        render(target, "template-article-delete", { title: article.title, backLink: detailLink(id, page, commentPage) });
+        const form = document.getElementById("article-delete-form");
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const submit = form.querySelector('button[type="submit"]');
+            const status = form.querySelector("[data-delete-status]");
+            if (submit.disabled) return;
+            submit.disabled = true;
+            try {
+                await request("DELETE", articlePath(id));
+                if (form.isConnected && window.location.hash === hash) window.location.hash = `#articles/${page}`;
+            } catch (error) { status.textContent = error.message; submit.disabled = false; }
+        });
+    } catch (error) { if (window.location.hash === hash) articleError(target, error, `#articles/${page}`); }
 }

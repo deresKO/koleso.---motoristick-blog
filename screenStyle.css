@@ -1682,3 +1682,29 @@ a.strankovanie-cislo:focus-visible {
         justify-self: center;
     }
 }
+
+/* ---------- REST články a komentáre ---------- */
+.rest-detail, .rest-komentare { margin: 0 0 2rem; }
+.rest-detail { background: var(--modra); padding: clamp(1rem, 3vw, 2rem); border-radius: .375rem 1.5rem .375rem 1.5rem; }
+.rest-obsah { line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rest-obsah p, .rest-obsah ul, .rest-obsah ol { margin-top: .5rem; }
+.rest-obsah img, .rest-obrazok img { display: block; max-width: 100%; height: auto; margin: 1rem auto; border-radius: .5rem; }
+.rest-obsah table { display: block; max-width: 100%; overflow-x: auto; white-space: normal; }
+.rest-obsah pre { overflow-x: auto; }
+.rest-obsah h1, .rest-obsah h2, .rest-obsah h3 { color: var(--zlta); margin: 1rem 0 .5rem; }
+.rest-tagy { margin-top: 1rem; font-size: .9rem; color: #c9d3dc; }
+.rest-akcie { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: 1rem 0; }
+.rest-akcia, main a.rest-akcia { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font: inherit; font-size: .9rem; font-weight: 500; color: var(--biela); background: var(--modra); border: 1px solid #687986; border-radius: .3rem .8rem .3rem .8rem; padding: .55rem 1rem; cursor: pointer; }
+.rest-akcia:hover, main a.rest-akcia:hover { border-color: var(--zlta); color: var(--zlta); opacity: 1; }
+.rest-primarna, main a.rest-primarna { background: var(--zlta); color: #000; border-color: var(--zlta); }
+.rest-primarna:hover, main a.rest-primarna:hover { background: var(--biela); color: #000; }
+.rest-danger, main a.rest-danger { background: #7b252a; color: var(--biela); border-color: #b95359; }
+.rest-akcia:disabled { opacity: .5; cursor: wait; }
+.rest-komentare h2 { color: var(--zlta); margin-left: 0; }
+.rest-komentare .nazor { margin: .7rem 0; }
+.rest-komentare .formular { margin-top: 1rem; }
+.rest-komentare [hidden] { display: none !important; }
+.rest-text-komentara { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rest-upload { align-items: center; }
+.rest-upload input[type="file"] { max-width: 100%; color: var(--biela); }
+@media (max-width: 36em) { .rest-akcia, main a.rest-akcia { padding: .5rem .75rem; } }
