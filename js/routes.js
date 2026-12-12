@@ -1,7 +1,7 @@
 import OpinionsHandlerMustache from "./opinionsHandlerMustache.js";
 import TripCalculator from "./tripCalculator.js";
 import CarComparer from "./carComparer.js";
-import { fillAuthorName, getUserName } from "./auth.js";
+import { fillAuthorName } from "./auth.js";
 import { showMyProfile, showUserProfile, showUsers } from "./profiles.js";
 
 import ArticleFormsHandler from "./articleFormsHandler.js";
@@ -199,13 +199,15 @@ async function loadArticleComments(id, page, commentPage, active) {
         };
         target.innerHTML = Mustache.render(tmpl("template-article-comments"), {
             comments: comments.map(c => ({ ...c, date: formatDate(c.dateCreated) })),
-            totalCount, pageCount, commentPage, author: getUserName(),
+            totalCount, pageCount, commentPage, author: "",
             prevLink: commentPage > 1 ? detailLink(id, page, commentPage - 1) : null,
             nextLink: commentPage < pageCount ? detailLink(id, page, commentPage + 1) : null
         });
         const form = target.querySelector("#article-comment-form");
+        fillAuthorName();
         const button = target.querySelector("#show-comment-form");
         button.addEventListener("click", () => {
+            fillAuthorName();
             form.hidden = false; button.hidden = true; form.elements.author.focus();
         });
         form.querySelector("[data-cancel-comment]").addEventListener("click", () => { form.hidden = true; button.hidden = false; });
@@ -239,10 +241,11 @@ async function loadArticleComments(id, page, commentPage, active) {
 function showArticleForm(target, article, page, commentPage = 1) {
     const id = article?.id;
     render(target, "template-article-form", {
-        ...article, tags: article ? publicTags(article) : "", author: article?.author || getUserName(),
+        ...article, tags: article ? publicTags(article) : "", author: article?.author || "",
         formTitle: id ? "Upraviť článok" : "Pridať článok",
         backLink: id ? detailLink(id, page, commentPage) : `#articles/${page}`
     });
+    fillAuthorName();
     articleForms.assignFormAndArticle(document.getElementById("articleForm"), id, saved => {
         window.location.hash = validId(saved?.id || id) ? detailLink(saved?.id || id, page, commentPage) : `#articles/${page}`;
     });

@@ -31,18 +31,21 @@ export function getUserEmail() {
     return currentUser && currentUser.email ? currentUser.email : "";
 }
 
-/** Ak je používateľ prihlásený, doplní jeho meno a e-mail do formulára názoru. */
+// Polia autorov vo formulároch názoru, článku a komentára (úloha 7).
+const authorFieldIds = ["nameElm", "article-author", "comment-author"];
+
+/** Doplní celé meno aktuálneho používateľa do všetkých viditeľných formulárov. */
 export function fillAuthorName() {
-    const nameInput = document.getElementById("nameElm");
-    const emailInput = document.getElementById("emailElm");
     const name = getUserName();
     const email = getUserEmail();
-    if (nameInput && name) {
-        nameInput.value = name;
+    if (name) {
+        for (const id of authorFieldIds) {
+            const input = document.getElementById(id);
+            if (input) input.value = name;
+        }
     }
-    if (emailInput && email) {
-        emailInput.value = email;
-    }
+    const emailInput = document.getElementById("emailElm");
+    if (emailInput && email) emailInput.value = email;
 }
 
 function updateMenu() {
@@ -214,9 +217,12 @@ export function initAuth() {
                 .catch(e => console.error("Profil sa nepodarilo uložiť:", e));
         } else {
             // po odhlásení vyčisti meno a e-mail, ktoré sa doplnili automaticky
-            const nameInput = document.getElementById("nameElm");
-            if (nameInput && previousName && nameInput.value === previousName) {
-                nameInput.value = "";
+            for (const id of authorFieldIds) {
+                const input = document.getElementById(id);
+                // Pri editácii článku obnov pôvodného autora, pri novom formulári prázdne pole.
+                if (input && previousName && input.value === previousName) {
+                    input.value = input.defaultValue || "";
+                }
             }
             const emailInput = document.getElementById("emailElm");
             if (emailInput && previousEmail && emailInput.value === previousEmail) {
