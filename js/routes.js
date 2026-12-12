@@ -2,6 +2,7 @@ import OpinionsHandlerMustache from "./opinionsHandlerMustache.js";
 import TripCalculator from "./tripCalculator.js";
 import CarComparer from "./carComparer.js";
 import { fillAuthorName } from "./auth.js";
+import { showMyProfile, showUserProfile, showUsers } from "./profiles.js";
 
 const PAGE_SIZE = 20;
 const API_URL = "https://wt.kpi.fei.tuke.sk/api/article";
@@ -29,7 +30,10 @@ export default [
     { hash: "addOpinion", target: "router-view", getTemplate: createHtml4addOpinion },
     { hash: "trasa", target: "router-view", getTemplate: createHtml4Trip },
     { hash: "porovnanie", target: "router-view", getTemplate: createHtml4Compare },
-    { hash: "articles", target: "router-view", getTemplate: fetchAndDisplayArticles }
+    { hash: "articles", target: "router-view", getTemplate: fetchAndDisplayArticles },
+    { hash: "profil", target: "router-view", getTemplate: showMyProfile },
+    { hash: "pouzivatel", target: "router-view", getTemplate: showUserProfile },
+    { hash: "pouzivatelia", target: "router-view", getTemplate: showUsers }
 ];
 
 

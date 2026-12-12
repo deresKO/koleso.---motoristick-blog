@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-    getFirestore, collection, addDoc, getDocs, query, orderBy
+    getFirestore, collection, addDoc, getDocs, query, orderBy, doc, getDoc, setDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
     getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
@@ -20,6 +20,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 const opinionsCol = collection(db, "opinions");
+const usersCol = collection(db, "users");
 
 /** Vráti všetky názory, najnovšie prvé. */
 export async function fetchOpinions() {
@@ -32,6 +33,25 @@ export function saveOpinion(opinion) {
     return addDoc(opinionsCol, opinion);
 }
 
+
+// ---------- profily používateľov (kolekcia "users", id dokumentu = uid) ----------
+
+/** Vráti profil používateľa alebo null, ak neexistuje. */
+export async function fetchUserProfile(uid) {
+    const snap = await getDoc(doc(usersCol, uid));
+    return snap.exists() ? snap.data() : null;
+}
+
+/** Uloží (zlúči) údaje do profilu používateľa. */
+export function saveUserProfile(uid, data) {
+    return setDoc(doc(usersCol, uid), data, { merge: true });
+}
+
+/** Vráti všetkých používateľov zoradených podľa mena. */
+export async function fetchUsers() {
+    const snap = await getDocs(query(usersCol, orderBy("name")));
+    return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+}
 
 // ---------- prihlasovanie (Google aj e-mail + heslo) ----------
 

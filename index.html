@@ -14,6 +14,39 @@
         <div class="biela"></div>
         <div class="vyrez"></div>
         <a href="#welcome" class="logo"><img src="fig/logo.svg" alt="logo-koleso-motoristickyblog"></a>
+        <div class="auth" id="auth-box">
+            <a href="#profil" id="garaz-link" class="garaz-link" title="Môj profil">
+                <svg class="garaz" id="garaz" viewBox="0 0 40 36" role="img" aria-label="Garáž zatvorená, nie si prihlásený">
+                                <defs><clipPath id="garaz-otvor"><rect x="10" y="19" width="20" height="15"/></clipPath></defs>
+                                <polygon points="2,17 20,3 38,17" fill="#0F1B24"/>
+                                <rect x="5" y="16" width="30" height="18" fill="#0F1B24"/>
+                                <rect x="10" y="19" width="20" height="15" fill="#2a3b48"/>
+                                <g class="garaz-auto" fill="#FFC20E">
+                                    <rect x="13" y="26" width="14" height="5" rx="1.5"/>
+                                    <rect x="15" y="23" width="10" height="4" rx="1.5"/>
+                                    <circle cx="16.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
+                                    <circle cx="23.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
+                                </g>
+                                <g clip-path="url(#garaz-otvor)">
+                                    <g class="garaz-dvere">
+                                        <rect x="10" y="19" width="20" height="15" fill="#F2F5F7"/>
+                                        <g stroke="#0F1B24" stroke-width="1">
+                                            <line x1="10" y1="23.5" x2="30" y2="23.5"/>
+                                            <line x1="10" y1="28" x2="30" y2="28"/>
+                                            <line x1="10" y1="32.5" x2="30" y2="32.5"/>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+            </a>
+            <div class="auth-text">
+                <button type="button" id="btn-login" class="auth-btn" title="Prihlásiť sa">Prihlásiť sa</button>
+                <span id="auth-user" class="auth-user" hidden>
+                    <a href="#profil" id="auth-name" class="auth-name"></a>
+                    <button type="button" id="btn-logout" class="auth-btn">Odhlásiť</button>
+                </span>
+            </div>
+        </div>
         <nav>
             <div class="obal">
                 <div class="pozadienavigacie">
@@ -44,36 +77,8 @@
                         </div>
                         <a href="#opinions" class="clanok">Názory</a>
                         <a href="#addOpinion" class="clanok">Pridať názor</a>
+                        <a href="#pouzivatelia" class="clanok">Používatelia</a>
                         <a href="#kontakt" class="clanok">Kontakt</a>
-                        <div class="auth" id="auth-box">
-                            <svg class="garaz" id="garaz" viewBox="0 0 40 36" width="34" height="31" role="img" aria-label="Garáž zatvorená, nie si prihlásený">
-                                <defs><clipPath id="garaz-otvor"><rect x="10" y="19" width="20" height="15"/></clipPath></defs>
-                                <polygon points="2,17 20,3 38,17" fill="#0F1B24"/>
-                                <rect x="5" y="16" width="30" height="18" fill="#0F1B24"/>
-                                <rect x="10" y="19" width="20" height="15" fill="#2a3b48"/>
-                                <g class="garaz-auto" fill="#FFC20E">
-                                    <rect x="13" y="26" width="14" height="5" rx="1.5"/>
-                                    <rect x="15" y="23" width="10" height="4" rx="1.5"/>
-                                    <circle cx="16.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
-                                    <circle cx="23.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
-                                </g>
-                                <g clip-path="url(#garaz-otvor)">
-                                    <g class="garaz-dvere">
-                                        <rect x="10" y="19" width="20" height="15" fill="#F2F5F7"/>
-                                        <g stroke="#0F1B24" stroke-width="1">
-                                            <line x1="10" y1="23.5" x2="30" y2="23.5"/>
-                                            <line x1="10" y1="28" x2="30" y2="28"/>
-                                            <line x1="10" y1="32.5" x2="30" y2="32.5"/>
-                                        </g>
-                                    </g>
-                                </g>
-                            </svg>
-                            <button type="button" id="btn-login" class="clanok auth-btn" title="Prihlásiť sa">Prihlásiť sa</button>
-                            <span id="auth-user" class="auth-user" hidden>
-                                <span id="auth-name" class="auth-name"></span>
-                                <button type="button" id="btn-logout" class="clanok auth-btn">Odhlásiť</button>
-                            </span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -817,7 +822,7 @@
 
     <script id="template-ochrana" type="text/template">
         <h1>Ochrana súkromia</h1>
-        <p class="odsek">Blog nepoužíva cookies. Ak pridáš názor, uložíme ním zadané údaje (meno, komentár a prípadne e-mail a odkaz na obrázok) do databázy Google Firebase Firestore a zobrazia sa verejne ostatným návštevníkom. Ak sa zaregistruješ alebo prihlásiš (e-mailom a heslom alebo cez Google), spracuje služba Google Firebase Authentication tvoj e-mail, meno a heslo (heslo sa ukladá len v zašifrovanej podobe a blog ho nevidí); tieto údaje slúžia len na prihlásenie a na automatické doplnenie mena a e-mailu do formulára. Prihlásenie si prehliadač pamätá v lokálnom úložisku, nie v cookies. Svoj účet môžeš nechať odstrániť e-mailom na kontaktnú adresu. Na odstránenie svojho názoru napíš na kontaktný e-mail. V článkoch sú vložené videá z YouTube (cez doménu youtube-nocookie.com) a prehrávač hudby zo Spotify; tieto služby môžu po spustení prehrávania ukladať vlastné údaje o používateľovi.</p>
+        <p class="odsek">Blog nepoužíva cookies. Ak pridáš názor, uložíme ním zadané údaje (meno, komentár a prípadne e-mail a odkaz na obrázok) do databázy Google Firebase Firestore a zobrazia sa verejne ostatným návštevníkom. Ak sa zaregistruješ alebo prihlásiš (e-mailom a heslom alebo cez Google), spracuje služba Google Firebase Authentication tvoj e-mail, meno a heslo (heslo sa ukladá len v zašifrovanej podobe a blog ho nevidí); tieto údaje slúžia len na prihlásenie a na automatické doplnenie mena a e-mailu do formulára. Po prihlásení sa v databáze Firestore uloží tvoje meno a to, čo si na svojom profile vyplníš (krátky popis a obľúbené články); tieto údaje sú verejne viditeľné v zozname používateľov, e-mail sa nezverejňuje. Prihlásenie si prehliadač pamätá v lokálnom úložisku, nie v cookies. Svoj účet môžeš nechať odstrániť e-mailom na kontaktnú adresu. Na odstránenie svojho názoru napíš na kontaktný e-mail. V článkoch sú vložené videá z YouTube (cez doménu youtube-nocookie.com) a prehrávač hudby zo Spotify; tieto služby môžu po spustení prehrávania ukladať vlastné údaje o používateľovi.</p>
         <p class="odsek"><a href="#welcome" class="spat">&larr; Späť na hlavnú stránku</a></p>
     
     </script>
@@ -930,6 +935,66 @@
         <h1>Články sa nepodarilo načítať</h1>
         <p class="odsek">{{errMessage}}</p>
         <p class="odsek"><a href="#welcome" class="spat">&larr; Späť na hlavnú stránku</a></p>
+    </script>
+
+    <script id="template-profile-login" type="text/template">
+        <h1>Môj profil</h1>
+        <p class="odsek">Profil vidíš po prihlásení. Použi garáž vpravo hore.</p>
+    </script>
+
+    <script id="template-profile-edit" type="text/template">
+        <h1>Môj profil</h1>
+        <form id="profile-form" class="formular">
+            <p>Prihlásený ako <strong>{{name}}</strong></p>
+
+            <label for="profile-bio">Niečo o mne</label>
+            <textarea id="profile-bio" name="bio" rows="5" maxlength="500" placeholder="Aké auto jazdíš, čo ťa baví...">{{bio}}</textarea>
+
+            <fieldset>
+                <legend>Ktoré články sa mi páčia</legend>
+                {{#articles}}
+                <label><input type="checkbox" name="liked" value="{{id}}"{{#checked}} checked{{/checked}}> {{title}}</label>
+                {{/articles}}
+            </fieldset>
+
+            <p id="profile-status" role="status"></p>
+            <div class="tlacidla">
+                <button type="submit">Uložiť</button>
+                <a href="#pouzivatel/{{uid}}" class="spat">Ako ma vidia ostatní</a>
+            </div>
+        </form>
+    </script>
+
+    <script id="template-profile-view" type="text/template">
+        <h1>{{name}}</h1>
+        <section class="nazor">
+            <h2>O mne</h2>
+            <p>{{#bio}}{{bio}}{{/bio}}{{^bio}}Používateľ o sebe zatiaľ nič nenapísal.{{/bio}}</p>
+        </section>
+        <section class="nazor">
+            <h2>Páčia sa mi články</h2>
+            {{#articles}}<p><a href="#article/{{id}}">{{title}}</a></p>{{/articles}}
+            {{^articles}}<p>Zatiaľ žiadne.</p>{{/articles}}
+        </section>
+        {{#isMine}}<p class="odsek"><a href="#profil" class="spat">Upraviť môj profil</a></p>{{/isMine}}
+        <p class="odsek"><a href="#pouzivatelia" class="spat">&larr; Všetci používatelia</a></p>
+    </script>
+
+    <script id="template-users" type="text/template">
+        <h1>Používatelia</h1>
+        <p class="odsek">Zaregistrovaných používateľov: {{count}}</p>
+        {{#users}}
+        <section class="nazor">
+            <h2><a href="#pouzivatel/{{uid}}">{{name}}</a></h2>
+            {{#bio}}<p class="meta">{{bio}}</p>{{/bio}}
+        </section>
+        {{/users}}
+        {{^users}}<p class="odsek">Zatiaľ sa nik nezaregistroval.</p>{{/users}}
+    </script>
+
+    <script id="template-message" type="text/template">
+        <h1>{{title}}</h1>
+        <p class="odsek">{{text}}</p>
     </script>
 
     <script id="template-notfound" type="text/template">

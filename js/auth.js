@@ -1,6 +1,15 @@
-import { loginWithGoogle, loginWithEmail, registerWithEmail, logout, onUserChange } from "./firebase.js";
+import { loginWithGoogle, loginWithEmail, registerWithEmail, logout, onUserChange, saveUserProfile } from "./firebase.js";
 
 let currentUser = null;
+
+let markAuthReady;
+/** Splní sa, keď Firebase prvýkrát oznámi, či je niekto prihlásený (po načítaní stránky). */
+export const authReady = new Promise(resolve => { markAuthReady = resolve; });
+
+/** ID prihláseného používateľa (alebo prázdny reťazec). */
+export function getUserId() {
+    return currentUser ? currentUser.uid : "";
+}
 
 /** Celé meno prihláseného používateľa (alebo prázdny reťazec). */
 export function getUserName() {
@@ -31,6 +40,9 @@ function updateMenu() {
     const userBox = document.getElementById("auth-user");
     const nameElm = document.getElementById("auth-name");
     if (!loginBtn || !userBox || !nameElm) return;
+
+    const link = document.getElementById("garaz-link");
+    link.title = currentUser ? "Môj profil" : "Prihlásiť sa";
 
     const name = getUserName();
     loginBtn.hidden = Boolean(currentUser);
@@ -85,7 +97,7 @@ function errorText(e) {
     return ERRORS[e.code] || "Prihlásenie sa nepodarilo. Skús to znova.";
 }
 
-function openDialog() {
+export function openDialog() {
     setMode(false);
     document.getElementById("auth-form").reset();
     document.getElementById("auth-dialog").showModal();
@@ -141,6 +153,13 @@ export function initAuth() {
     const logoutBtn = document.getElementById("btn-logout");
 
     loginBtn.addEventListener("click", openDialog);
+    // garáž: neprihlásenému otvorí okno prihlásenia, prihlásenému vedie na profil
+    document.getElementById("garaz-link").addEventListener("click", event => {
+        if (!currentUser) {
+            event.preventDefault();
+            openDialog();
+        }
+    });
     document.getElementById("auth-form").addEventListener("submit", submitForm);
     document.getElementById("auth-cancel").addEventListener("click", closeDialog);
     document.getElementById("auth-google").addEventListener("click", googleLogin);
@@ -159,9 +178,18 @@ export function initAuth() {
         const previousEmail = getUserEmail();
         currentUser = user;
         updateMenu();
+        markAuthReady();
+
+        // stránka profilu závisí od prihlásenia, preto ju po zmene prekresli
+        if (/^#profil(\/|$)/.test(window.location.hash) && window.router) {
+            window.router.doRouting();
+        }
 
         if (user) {
             fillAuthorName();
+            // zapíš meno do verejného zoznamu používateľov (bio a články sa nemenia)
+            saveUserProfile(user.uid, { name: getUserName() || "Používateľ" })
+                .catch(e => console.error("Profil sa nepodarilo uložiť:", e));
         } else {
             // po odhlásení vyčisti meno a e-mail, ktoré sa doplnili automaticky
             const nameInput = document.getElementById("nameElm");

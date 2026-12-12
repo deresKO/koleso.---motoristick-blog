@@ -1329,17 +1329,30 @@ a.strankovanie-cislo:focus-visible {
     color: var(--zlta);
 }
 
-/* ---------- prihlásenie cez Google (v menu vpravo) ---------- */
+/* ---------- prihlásenie (garáž vpravo hore v hlavičke) ---------- */
 .auth {
-    margin-left: auto;
-    margin-right: clamp(0.6rem, 1.6vw, 1.5625rem);
+    position: absolute;
+    top: 1rem;
+    right: clamp(1rem, 4vw, 4rem);
+    z-index: 6;
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--modra);
+}
+
+.auth-text {
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
+    gap: 0.15rem;
 }
 
 .auth-user {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
+    gap: 0.15rem;
 }
 
 .auth-user[hidden],
@@ -1351,43 +1364,66 @@ a.strankovanie-cislo:focus-visible {
     background: none;
     border: 0;
     padding: 0;
-    font-family: inherit;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--modra);
     cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.auth-btn:hover, .auth-btn:focus-visible {
+    color: #8a6a00;
 }
 
 .auth-name {
-    margin-top: 0.8125rem;
-    max-width: 10rem;
+    max-width: 11rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: clamp(0.85rem, 1.15vw, 1rem);
     font-weight: 600;
-    color: #000;
+    color: var(--modra);
+    text-decoration: none;
 }
 
-@media (max-width: 48em) {
+.auth-name:hover, .auth-name:focus-visible {
+    text-decoration: underline;
+}
+
+@media (max-width: 64em) {
     .auth {
-        margin-left: 1.25rem;
-        margin-right: 0;
-        margin-top: 0;
+        top: 0.5rem;
+        right: 0.75rem;
+        gap: 0.4rem;
+    }
+
+    .auth-btn, .auth-name {
+        font-size: 0.8rem;
     }
 
     .auth-name {
-        margin-top: 0.9375rem;
-        max-width: 12rem;
-    }
-
-    .auth-user {
-        flex-wrap: wrap;
+        max-width: 6rem;
     }
 }
 
 /* ---------- garáž ako indikátor prihlásenia ---------- */
+.garaz-link {
+    display: block;
+    line-height: 0;
+}
+
 .garaz {
+    display: block;
     flex: none;
-    align-self: flex-start;
-    margin: 0.5rem 0.5rem 0 0;
+    width: 6rem;
+    height: auto;
+}
+
+@media (max-width: 64em) {
+    .garaz {
+        width: 3.25rem;
+    }
 }
 
 .garaz-dvere {
