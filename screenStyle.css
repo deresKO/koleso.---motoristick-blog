@@ -1708,3 +1708,229 @@ a.strankovanie-cislo:focus-visible {
 .rest-upload { align-items: center; }
 .rest-upload input[type="file"] { max-width: 100%; color: var(--biela); }
 @media (max-width: 36em) { .rest-akcia, main a.rest-akcia { padding: .5rem .75rem; } }
+
+/* ---------- Animácie pri načítavaní zo školského servera ---------- */
+.nacitavanie {
+    margin: 1rem 0 2rem;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.nacitavanie-stav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    color: var(--zlta);
+    font-weight: 500;
+    min-height: 3.5rem;
+    text-align: center;
+}
+
+.nacitavanie-koleso {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    border: .22rem solid #354650;
+    border-top-color: var(--zlta);
+    border-right-color: var(--zlta);
+    border-radius: 50%;
+    animation: nacitavanie-otocenie .8s linear infinite;
+}
+
+@keyframes nacitavanie-otocenie {
+    to { transform: rotate(360deg); }
+}
+
+.nacitavanie-karta {
+    background: var(--modra);
+    border-radius: .375rem 1.5rem .375rem 1.5rem;
+    border: 1px solid #25343e;
+    padding: 1.25rem;
+    display: grid;
+    gap: .72rem;
+}
+
+.nacitavanie-ciara {
+    height: .8rem;
+    width: 100%;
+    border-radius: .25rem;
+    background: linear-gradient(100deg, #22323e 24%, #3d4e58 48%, #22323e 72%);
+    background-size: 240% 100%;
+    animation: nacitavanie-odlesk 1.65s ease-in-out infinite;
+}
+
+.nacitavanie-nadpis { width: 64%; height: 1.35rem; }
+.nacitavanie-meta { width: 30%; height: .62rem; margin-bottom: .5rem; }
+.nacitavanie-stredna { width: 87%; }
+.nacitavanie-kratka { width: 49%; }
+
+@keyframes nacitavanie-odlesk {
+    from { background-position: 200% 0; }
+    to { background-position: -40% 0; }
+}
+
+.nacitavanie-kompaktne { gap: .7rem; margin: .5rem 0 1rem; }
+.nacitavanie-kompaktne .nacitavanie-karta { padding: 1rem; gap: .55rem; }
+
+.rest-nacitane { animation: rest-nabeh .28s ease-out both; }
+@keyframes rest-nabeh {
+    from { opacity: 0; transform: translateY(.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responzívne vylepšenia bez zmeny desktopového dizajnu ---------- */
+main, main > *, .rozlozenie > *, .formular > *, .formular fieldset { min-width: 0; }
+main { overflow-wrap: anywhere; }
+main iframe, main video, main audio, .tabulka { max-width: 100%; }
+.kontakt-mapa { display: block; max-width: 100%; }
+.tabulka { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.tabulka:focus-visible { outline: 2px solid var(--zlta); outline-offset: 3px; }
+.formular { grid-template-columns: minmax(0, 1fr); }
+.formular input[type="file"] { max-width: 100%; min-width: 0; }
+.formular legend { max-width: 100%; overflow-wrap: anywhere; }
+.tlacidla { flex-wrap: wrap; }
+
+@media (max-width: 64em) {
+    /* Klávesnicou ovládateľné mobilné menu, jasný stav otvorené/zatvorené. */
+    .menu-checkbox {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        right: 1.5rem;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 3.5rem;
+        min-height: 3.5rem;
+        gap: .35rem;
+        line-height: 1;
+        margin: 0 .75rem 0 0;
+        border: 1px solid #a4afb6;
+        border-radius: .7rem;
+    }
+
+    .menu-toggle-ikona {
+        width: 1.45rem;
+        height: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .menu-toggle-ikona span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform .18s ease, opacity .18s ease;
+    }
+
+    .menu-toggle-text { font-size: .65rem; font-weight: 600; }
+    .menu-checkbox:checked + .menu-toggle { background: var(--modra); color: var(--zlta); border-color: var(--modra); }
+    .menu-checkbox:focus-visible + .menu-toggle { outline: 2px solid var(--zlta); outline-offset: 3px; }
+    .menu-checkbox:checked + .menu-toggle .menu-toggle-ikona span:nth-child(1) { transform: translateY(calc(.6rem - 1px)) rotate(45deg); }
+    .menu-checkbox:checked + .menu-toggle .menu-toggle-ikona span:nth-child(2) { opacity: 0; }
+    .menu-checkbox:checked + .menu-toggle .menu-toggle-ikona span:nth-child(3) { transform: translateY(calc(-.6rem + 1px)) rotate(-45deg); }
+
+    .menu-links {
+        width: calc(100% - 1.5rem);
+        left: .75rem;
+        top: 4.85rem;
+        max-height: calc(100vh - 5.5rem);
+        max-height: calc(100dvh - 5.5rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: .45rem .65rem;
+        border-radius: .5rem 1.25rem .5rem 1.25rem;
+    }
+
+    .menu-links > *, .rozbal-obsah { width: 100%; min-width: 0; }
+    .menu-links .clanok {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: .7rem .8rem;
+        margin: 0;
+        color: var(--modra);
+        white-space: normal;
+        font-weight: 400;
+        font-size: .96rem;
+        border-bottom: 1px solid #dce2e6;
+    }
+    .menu-links .clanok::after { display: none; }
+    .menu-links .clanok:hover, .menu-links .clanok:focus-visible { background: #e2e8ed; color: var(--modra); }
+    .menu-links .rozbal-tl { justify-content: space-between; font-weight: 600; }
+    .rozbal-checkbox:checked + .rozbal-tl { color: var(--modra); background: #e2e8ed; }
+    .rozbal-obsah { padding: .15rem 0 .25rem .8rem; }
+    .rozbal-obsah .clanok { font-size: .9rem; }
+    .menu-links > .clanok:last-child { border-bottom: 0; }
+
+    /* Pri šírke 1024 px nemajú byť bočné panely vedľa textu. */
+    .rozlozenie {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        padding: 0;
+    }
+    .rozlozenie > article { order: 1; width: 100%; max-width: 50rem; margin: 0 auto; }
+    .rozlozenie > .bocne-lavy { order: 2; position: static; }
+    .rozlozenie > .bocne-pravy { order: 3; position: static; }
+}
+
+@media (max-width: 48em) {
+    main { padding-inline: clamp(.85rem, 4vw, 1.5rem); }
+    h1 { margin-inline: 0; font-size: clamp(1.35rem, 5vw, 1.65rem); line-height: 1.35; }
+    h2 { margin-inline: 0; line-height: 1.4; }
+    .odsek, .rest-obsah { line-height: 1.65; }
+    .odsek { font-weight: 300; }
+    figure { margin: 1.4rem 0 1rem; }
+    .tip { margin-inline: 0; padding: .9rem; }
+    .tip strong { margin: 0 0 .35rem; }
+    .karta, .nazor, .bocne, .auto-karta, .vysledok, .formular, .rest-detail, .nacitavanie-karta { padding: 1rem; }
+    .karta:hover { transform: none; }
+    .formular input[type="text"], .formular input[type="email"], .formular input[type="password"], .formular input[type="url"], .formular textarea, .formular select {
+        font-size: 1rem;
+        min-height: 2.8rem;
+    }
+    .formular fieldset { gap: .65rem; }
+    .formular fieldset label { min-height: 2.25rem; }
+    .formular input[type="checkbox"], .formular input[type="radio"] { width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
+    .rest-akcia, main a.rest-akcia, .auth-google, .btn-motor, .tlacidla button { min-height: 2.75rem; }
+    .rest-akcie { gap: .5rem; }
+    .tlacidla { gap: .75rem; }
+    .tlacidla button[type="submit"] { padding: .7rem 1.2rem; }
+    .tabulka { padding: .65rem; border-radius: .9rem; }
+    .tabulka table { min-width: 24rem; }
+    .tabulka .cmp { min-width: 28rem; }
+    .tabulka th, .tabulka td { padding: .6rem; }
+    .strankovanie-sipka, .strankovanie-cislo.aktualna { min-height: 2.75rem; display: inline-flex; justify-content: center; align-items: center; }
+    .kontakt-mapa { width: 100%; height: clamp(15rem, 70vw, 24rem); border-radius: 1rem; }
+    .footer-obsah { width: 90%; }
+    .footer-odkazy { display: flex; flex-wrap: wrap; justify-content: center; }
+    .footer-odkazy a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .footer-validatory { flex-wrap: wrap; justify-content: center; }
+    .auth-dialog { width: min(26rem, calc(100% - 1.5rem)); max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow-y: auto; border-radius: .375rem 1.5rem .375rem 1.5rem; }
+    .auth-dialog .formular { padding: 1rem; }
+}
+
+@media (max-width: 36em) {
+    .auth { left: .35rem; width: min(7rem, calc(50% - 3.25rem)); }
+    .garaz { width: 3.45rem; }
+    .auth-name, .auth-btn { font-size: .72rem; line-height: 1.2; }
+    .auth-btn { white-space: nowrap; }
+    .rest-komentare .rest-akcie { justify-content: center; }
+    .rest-komentare .rest-akcie > span { text-align: center; }
+    .rest-upload input[type="file"] { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nacitavanie-koleso, .nacitavanie-ciara, .rest-nacitane { animation: none; }
+}

@@ -112,8 +112,14 @@ function articleError(target, error, backLink = "#articles/1") {
     render(target, "template-articles-error", { errMessage: error.message, backLink });
 }
 
-function loading(target, text = "Načítavam…") {
-    render(target, "template-message", { title: text, text: "" });
+function loadingHtml(message, count = 1, compact = false) {
+    return Mustache.render(tmpl("template-loading"), {
+        message, compact, skeleton: Array.from({ length: count }, () => ({}))
+    });
+}
+
+function loading(target, text = "Načítavam…", count = 1) {
+    show(target, loadingHtml(text, count));
 }
 
 function detailLink(id, page, commentPage = 1) {
@@ -131,7 +137,7 @@ async function fetchAndDisplayArticles(target, requestedPage) {
     const page = pageNumber(requestedPage);
     const hash = window.location.hash;
     const active = () => window.location.hash === hash;
-    loading(target, "Načítavam články…");
+    loading(target, "Načítavam články…", 3);
     try {
         const data = await request("GET", listPath(page, PAGE_SIZE));
         if (!active()) return;
@@ -142,6 +148,8 @@ async function fetchAndDisplayArticles(target, requestedPage) {
         const pageCount = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
         if (known && page > pageCount) { window.location.hash = `#articles/${pageCount}`; return; }
 
+        // Zatiaľ čo sa sťahujú obsahy, upravíme skutočný počet náhľadov.
+        if (articles.length) show(target, loadingHtml("Načítavam obsah článkov…", Math.min(articles.length, 3)));
         // Úloha 4: zoznam neobsahuje content, preto vyžiadame detail každého článku.
         const details = await Promise.all(articles.map(async article => {
             const base = { ...article, detailLink: detailLink(article.id, page) };
@@ -184,6 +192,7 @@ async function fetchAndDisplayArticleDetail(target, id, requestedPage, requested
 async function loadArticleComments(id, page, commentPage, active) {
     const target = document.getElementById("article-comments");
     if (!target) return;
+    target.innerHTML = loadingHtml("Načítavam komentáre…", 2, true);
     try {
         const url = articlePath(id) + "/comment";
         const data = await request("GET", `${url}?max=${COMMENT_SIZE}&offset=${(commentPage - 1) * COMMENT_SIZE}`);

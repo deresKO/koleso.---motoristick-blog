@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Motoristický blog o spoľahlivých autách, výbere jazdených vozidiel a údržbe.">
-    <link rel="stylesheet" href="screenStyle.css?v=11" media="screen">
+    <link rel="stylesheet" href="screenStyle.css?v=12" media="screen">
     <link rel="stylesheet" href="public/css/printStyle.css" media="print">
     <link rel="icon" type="image/svg+xml" href="fig/favicon.svg">
     <title>Motoristický blog | koleso.</title>
@@ -126,7 +126,10 @@
             <div class="obal">
                 <div class="pozadienavigacie">
                     <input type="checkbox" id="menu-check" class="menu-checkbox" aria-label="Otvoriť menu">
-                    <label for="menu-check" class="menu-toggle">☰</label>
+                    <label for="menu-check" class="menu-toggle" title="Menu">
+                        <span class="menu-toggle-ikona" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="menu-toggle-text">Menu</span>
+                    </label>
                     <div class="menu-links">
                         <div class="rozbal">
                             <input type="checkbox" id="rozbal-check" class="rozbal-checkbox" aria-label="Rozbaliť zoznam článkov">
@@ -292,7 +295,7 @@
         </section>
         <section>
             <h2>Porovnanie vybraných modelov</h2>
-            <div class="tabulka">
+            <div class="tabulka" tabindex="0" role="region" aria-label="Tabuľka – na úzkom displeji ju môžeš posúvať do strán">
                 <table>
                     <caption>Porovnanie piatich spoľahlivých modelov</caption>
                     <thead>
@@ -445,7 +448,7 @@
             </section>
             <section>
                 <h2>Porovnanie pohonov</h2>
-                <div class="tabulka">
+                <div class="tabulka" tabindex="0" role="region" aria-label="Tabuľka – na úzkom displeji ju môžeš posúvať do strán">
                     <table>
                         <caption>Orientačné porovnanie typov pohonu</caption>
                         <thead>
@@ -521,7 +524,7 @@
                     <img src="fig/pneu-dezeny.svg" alt="Porovnanie dezénu letnej, zimnej a celoročnej pneumatiky" class="obrazok1" width="720" height="300" loading="lazy">
                     <figcaption>Letný dezén má široké drážky, zimný množstvo jemných lamiel a celoročný je kompromis.</figcaption>
                 </figure>
-                <div class="tabulka">
+                <div class="tabulka" tabindex="0" role="region" aria-label="Tabuľka – na úzkom displeji ju môžeš posúvať do strán">
                     <table>
                         <caption>Porovnanie typov pneumatík</caption>
                         <thead>
@@ -637,7 +640,7 @@
 
             <section>
                 <h2>Aká hudba sa hodí na ktorú jazdu</h2>
-                <div class="tabulka">
+                <div class="tabulka" tabindex="0" role="region" aria-label="Tabuľka – na úzkom displeji ju môžeš posúvať do strán">
                     <table>
                         <caption>Tipy na hudbu podľa typu jazdy</caption>
                         <thead>
@@ -867,7 +870,7 @@
     </script>
 
     <script id="template-porovnanie-tabulka" type="text/template">
-        <div class="tabulka">
+        <div class="tabulka" tabindex="0" role="region" aria-label="Tabuľka – na úzkom displeji ju môžeš posúvať do strán">
             <table class="cmp">
                 <caption>{{a.name}} oproti {{b.name}}</caption>
                 <thead>
@@ -891,7 +894,7 @@
     <script id="template-kontakt" type="text/template">
         <h1>Kontakt</h1>
         <p class="odsek">Máš otázku alebo tip na článok? Napíš na <a href="mailto:martin.kamensky@student.tuke.sk" class="spat">martin.kamensky@student.tuke.sk</a>.</p>
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d657.8736531939285!2d21.24578705311049!3d48.73424784340406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ee05f22c3ad75%3A0x8dc7b6a01e98a9f7!2sTechnick%C3%A1%20univerzita%20v%20Ko%C5%A1iciach!5e0!3m2!1ssk!2ssk!4v1792781593720!5m2!1ssk!2ssk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe class="kontakt-mapa" title="Mapa – Technická univerzita v Košiciach" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d657.8736531939285!2d21.24578705311049!3d48.73424784340406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ee05f22c3ad75%3A0x8dc7b6a01e98a9f7!2sTechnick%C3%A1%20univerzita%20v%20Ko%C5%A1iciach!5e0!3m2!1ssk!2ssk!4v1792781593720!5m2!1ssk!2ssk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <p class="odsek"><a href="#welcome" class="spat">&larr; Späť na hlavnú stránku</a></p>
     
     </script>
@@ -981,13 +984,32 @@
             </form>
     </script>
 
+    <!-- Spoločný indikátor AJAX načítavania článkov a komentárov. -->
+    <script id="template-loading" type="text/template">
+        <div class="nacitavanie{{#compact}} nacitavanie-kompaktne{{/compact}}">
+            <div class="nacitavanie-stav" role="status">
+                <span class="nacitavanie-koleso" aria-hidden="true"></span>
+                <span>{{message}}</span>
+            </div>
+            {{#skeleton}}
+            <div class="nacitavanie-karta" aria-hidden="true">
+                <div class="nacitavanie-ciara nacitavanie-nadpis"></div>
+                <div class="nacitavanie-ciara nacitavanie-meta"></div>
+                <div class="nacitavanie-ciara"></div>
+                <div class="nacitavanie-ciara nacitavanie-stredna"></div>
+                <div class="nacitavanie-ciara nacitavanie-kratka"></div>
+            </div>
+            {{/skeleton}}
+        </div>
+    </script>
+
     <script id="template-articles" type="text/template">
         <h1>Články zo servera</h1>
         <p class="odsek">Motoristické články uložené na školskom serveri.</p>
         <p><a class="rest-akcia rest-primarna" href="#artInsert/{{currPage}}">+ Pridať článok</a></p>
         <p class="odsek">Strana {{currPage}} z {{pageCount}} (spolu {{totalCount}} článkov).</p>
         {{#articles}}
-        <section class="nazor">
+        <section class="nazor rest-nacitane">
             <h2><a href="{{detailLink}}">{{title}}</a></h2>
             <p class="meta">autor: {{author}}</p>
             <div class="rest-obsah">{{{contentHtml}}}</div>
@@ -1020,7 +1042,7 @@
     </script>
 
     <script id="template-article" type="text/template">
-        <article class="rest-detail">
+        <article class="rest-detail rest-nacitane">
             <h1>{{title}}</h1>
             <p class="meta">Autor: {{author}}</p>
             {{#imageLink}}<figure class="rest-obrazok"><img src="{{imageLink}}" alt="Obrázok k článku" loading="lazy"></figure>{{/imageLink}}
@@ -1032,7 +1054,7 @@
                 <a class="rest-akcia rest-danger" href="{{deleteLink}}">Vymazať</a>
             </div>
         </article>
-        <section class="rest-komentare" id="article-comments" aria-label="Komentáre"><p>Načítavam komentáre…</p></section>
+        <section class="rest-komentare" id="article-comments" aria-label="Komentáre"></section>
     </script>
 
     <script id="template-article-form" type="text/template">
@@ -1079,7 +1101,7 @@
         <h2>Komentáre ({{totalCount}})</h2>
         <p data-comments-notice role="status"></p>
         {{#comments}}
-        <section class="nazor">
+        <section class="nazor rest-nacitane">
             <h3>{{author}}</h3>
             <p class="meta">{{date}}</p>
             <p class="rest-text-komentara">{{text}}</p>
