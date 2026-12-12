@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Motoristický blog o spoľahlivých autách, výbere jazdených vozidiel a údržbe.">
-    <link rel="stylesheet" href="screenStyle.css?v=8" media="screen">
+    <link rel="stylesheet" href="screenStyle.css?v=10" media="screen">
     <link rel="stylesheet" href="public/css/printStyle.css" media="print">
     <link rel="icon" type="image/svg+xml" href="fig/favicon.svg">
     <title>Motoristický blog | koleso.</title>
@@ -15,29 +15,104 @@
         <div class="vyrez"></div>
         <a href="#welcome" class="logo"><img src="fig/logo.svg" alt="logo-koleso-motoristickyblog"></a>
         <div class="auth" id="auth-box">
-            <a href="#profil" id="garaz-link" class="garaz-link" title="Môj profil">
-                <svg class="garaz" id="garaz" viewBox="0 0 40 36" role="img" aria-label="Garáž zatvorená, nie si prihlásený">
-                                <defs><clipPath id="garaz-otvor"><rect x="10" y="19" width="20" height="15"/></clipPath></defs>
-                                <polygon points="2,17 20,3 38,17" fill="#0F1B24"/>
-                                <rect x="5" y="16" width="30" height="18" fill="#0F1B24"/>
-                                <rect x="10" y="19" width="20" height="15" fill="#2a3b48"/>
-                                <g class="garaz-auto" fill="#FFC20E">
-                                    <rect x="13" y="26" width="14" height="5" rx="1.5"/>
-                                    <rect x="15" y="23" width="10" height="4" rx="1.5"/>
-                                    <circle cx="16.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
-                                    <circle cx="23.5" cy="31.5" r="1.8" fill="#F2F5F7"/>
-                                </g>
-                                <g clip-path="url(#garaz-otvor)">
-                                    <g class="garaz-dvere">
-                                        <rect x="10" y="19" width="20" height="15" fill="#F2F5F7"/>
-                                        <g stroke="#0F1B24" stroke-width="1">
-                                            <line x1="10" y1="23.5" x2="30" y2="23.5"/>
-                                            <line x1="10" y1="28" x2="30" y2="28"/>
-                                            <line x1="10" y1="32.5" x2="30" y2="32.5"/>
-                                        </g>
-                                    </g>
-                                </g>
-                            </svg>
+            <a href="#profil" id="garaz-link" class="garaz-link" title="Prihlásiť sa">
+                <svg class="garaz" id="garaz" viewBox="0 0 160 108" role="img" aria-label="Garáž zatvorená, nie si prihlásený">
+                    <defs>
+                        <linearGradient id="garaz-ram" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#82929b"/>
+                            <stop offset=".32" stop-color="#35434c"/>
+                            <stop offset="1" stop-color="#151e25"/>
+                        </linearGradient>
+                        <linearGradient id="garaz-vnutro" x2="0" y2="1">
+                            <stop stop-color="#101820"/>
+                            <stop offset=".7" stop-color="#293740"/>
+                            <stop offset="1" stop-color="#11181d"/>
+                        </linearGradient>
+                        <linearGradient id="garaz-podlaha" x2="0" y2="1">
+                            <stop stop-color="#1a232a"/>
+                            <stop offset="1" stop-color="#53616b"/>
+                        </linearGradient>
+                        <linearGradient id="garaz-kov" x2="0" y2="1">
+                            <stop stop-color="#a5b0b6"/>
+                            <stop offset=".18" stop-color="#62717c"/>
+                            <stop offset=".68" stop-color="#3c4b55"/>
+                            <stop offset=".85" stop-color="#677781"/>
+                            <stop offset="1" stop-color="#26333c"/>
+                        </linearGradient>
+                        <linearGradient id="garaz-lak" x1="0" y1="0" x2=".15" y2="1">
+                            <stop stop-color="#ffdf72" data-lak="stop-color:light"/>
+                            <stop offset=".35" stop-color="#ffc20e" data-lak="stop-color:base"/>
+                            <stop offset=".72" stop-color="#c07c06" data-lak="stop-color:shade"/>
+                            <stop offset="1" stop-color="#704408" data-lak="stop-color:dark"/>
+                        </linearGradient>
+                        <linearGradient id="garaz-sklo" x2="0" y2="1">
+                            <stop stop-color="#839ba9"/>
+                            <stop offset=".42" stop-color="#243944"/>
+                            <stop offset="1" stop-color="#101a22"/>
+                        </linearGradient>
+                        <radialGradient id="garaz-svetlo">
+                            <stop stop-color="#e7f5ff" stop-opacity=".55"/>
+                            <stop offset="1" stop-color="#b8dcff" stop-opacity="0"/>
+                        </radialGradient>
+                        <pattern id="garaz-lamely" patternUnits="userSpaceOnUse" width="120" height="9">
+                            <rect width="120" height="9" fill="url(#garaz-kov)"/>
+                            <path d="M0 8.5H120" stroke="#101b22" stroke-width="1"/>
+                        </pattern>
+                        <clipPath id="garaz-otvor">
+                            <rect x="19" y="20" width="122" height="76" rx="1"/>
+                        </clipPath>
+                    </defs>
+                    <!-- Oceľový rám a hĺbka interiéru garáže. -->
+                    <rect x="7" y="7" width="146" height="94" rx="4" fill="url(#garaz-ram)" stroke="#64727a" stroke-width="1.2"/>
+                    <rect x="16" y="17" width="128" height="81" rx="2" fill="#070c10"/>
+                    <g clip-path="url(#garaz-otvor)">
+                        <rect x="19" y="20" width="122" height="76" fill="url(#garaz-vnutro)"/>
+                        <path d="M19 20L36 35V77L19 96ZM141 20L124 35V77L141 96Z" fill="#36454f"/>
+                        <path d="M19 20L36 35H124L141 20Z" fill="#495963"/>
+                        <path d="M19 96L36 77H124L141 96Z" fill="url(#garaz-podlaha)"/>
+                        <path d="M36 35H124V77H36Z" fill="none" stroke="#758690" stroke-opacity=".28"/>
+                        <path d="M30 25H130" stroke="#bdcbd2" stroke-opacity=".34" stroke-width="2"/>
+                        <g class="garaz-osvetlenie">
+                            <path d="M44 31H116" stroke="#f8f9f5" stroke-width="2.5" stroke-linecap="round"/>
+                            <ellipse cx="80" cy="54" rx="59" ry="40" fill="url(#garaz-svetlo)" opacity=".36"/>
+                        </g>
+                        <!-- Športové auto spredu, s odleskami laku a svetlometmi. -->
+                        <g class="garaz-auto">
+                            <ellipse cx="80" cy="89" rx="49" ry="6" fill="#080d11" opacity=".85"/>
+                            <rect x="35" y="73" width="14" height="17" rx="3" fill="#080b0e"/>
+                            <rect x="111" y="73" width="14" height="17" rx="3" fill="#080b0e"/>
+                            <path d="M46 59L40 55Q37 54 32 56L31 61L44 63M114 59L120 55Q123 54 128 56L129 61L116 63" fill="#b4810e" data-lak="fill:mirror,stroke:edge" stroke="#493407" stroke-width="1"/>
+                            <path d="M34 69L41 61L50 46Q54 40 62 39H98Q106 40 110 46L119 61L126 69L128 79Q126 85 119 86H41Q34 85 32 79Z" fill="url(#garaz-lak)" stroke="#4c390c" data-lak="stroke:edge" stroke-width="1.4"/>
+                            <path d="M47 59L54 47Q56 43 63 43H97Q104 43 106 47L113 59Q80 55 47 59Z" fill="url(#garaz-sklo)" stroke="#b08017" data-lak="stroke:shade" stroke-width="1"/>
+                            <path d="M56 45H99L103 48H54Z" fill="#d9e8ef" opacity=".38"/>
+                            <path d="M44 62Q80 56 116 62L108 71H52Z" fill="#ffc83d" data-lak="fill:bonnet"/>
+                            <path d="M53 61L60 68M107 61L100 68" stroke="#8a5808" data-lak="stroke:dark" stroke-opacity=".75" stroke-width="1.3"/>
+                            <path d="M35 68L55 72L51 77L36 74ZM125 68L105 72L109 77L124 74Z" fill="#17232c" stroke="#6c5014" data-lak="stroke:edge" stroke-width=".8"/>
+                            <path d="M38 69L53 73M122 69L107 73" stroke="#e7edf0" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M59 74H101L96 83H64Z" fill="#10191f" stroke="#835b0b" data-lak="stroke:edge"/>
+                            <path d="M64 78H96M66 80H94" stroke="#53616a" stroke-width=".8"/>
+                            <path d="M36 78L52 80L54 84H38ZM124 78L108 80L106 84H122Z" fill="#151d23"/>
+                            <path d="M42 85H118" stroke="#b2ac98" stroke-opacity=".7"/>
+                            <g class="garaz-svetlomety">
+                                <ellipse cx="43" cy="78" rx="20" ry="15" fill="url(#garaz-svetlo)" opacity=".64"/>
+                                <ellipse cx="117" cy="78" rx="20" ry="15" fill="url(#garaz-svetlo)" opacity=".64"/>
+                                <path d="M38 69L53 73M122 69L107 73" stroke="#f6fcff" stroke-width="2.9" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                        <!-- Zdvih sekčnej brány je orezaný rámom. -->
+                        <g class="garaz-dvere">
+                            <rect x="19" y="20" width="122" height="76" fill="url(#garaz-lamely)"/>
+                            <rect x="19" y="20" width="3" height="76" fill="#1b2830" opacity=".6"/>
+                            <rect x="138" y="20" width="3" height="76" fill="#1b2830" opacity=".6"/>
+                            <rect x="19" y="91" width="122" height="5" fill="#293840"/>
+                            <rect x="71" y="80" width="18" height="4" rx="1" fill="#17232b" stroke="#9faab1" stroke-width=".8"/>
+                        </g>
+                    </g>
+                    <path d="M10 11H150M11 16V96M149 16V96" stroke="#94a2aa" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+                    <rect x="19" y="11" width="122" height="4" rx="1" fill="#ffc20e"/>
+                    <path d="M7 99H153" stroke="#839098" stroke-width="2"/>
+                    <path d="M3 102H157" stroke="#262f35" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </a>
             <div class="auth-text">
                 <button type="button" id="btn-login" class="auth-btn" title="Prihlásiť sa">Prihlásiť sa</button>
@@ -822,7 +897,7 @@
 
     <script id="template-ochrana" type="text/template">
         <h1>Ochrana súkromia</h1>
-        <p class="odsek">Blog nepoužíva cookies. Ak pridáš názor, uložíme ním zadané údaje (meno, komentár a prípadne e-mail a odkaz na obrázok) do databázy Google Firebase Firestore a zobrazia sa verejne ostatným návštevníkom. Ak sa zaregistruješ alebo prihlásiš (e-mailom a heslom alebo cez Google), spracuje služba Google Firebase Authentication tvoj e-mail, meno a heslo (heslo sa ukladá len v zašifrovanej podobe a blog ho nevidí); tieto údaje slúžia len na prihlásenie a na automatické doplnenie mena a e-mailu do formulára. Po prihlásení sa v databáze Firestore uloží tvoje meno a to, čo si na svojom profile vyplníš (krátky popis a obľúbené články); tieto údaje sú verejne viditeľné v zozname používateľov, e-mail sa nezverejňuje. Prihlásenie si prehliadač pamätá v lokálnom úložisku, nie v cookies. Svoj účet môžeš nechať odstrániť e-mailom na kontaktnú adresu. Na odstránenie svojho názoru napíš na kontaktný e-mail. V článkoch sú vložené videá z YouTube (cez doménu youtube-nocookie.com) a prehrávač hudby zo Spotify; tieto služby môžu po spustení prehrávania ukladať vlastné údaje o používateľovi.</p>
+        <p class="odsek">Blog nepoužíva cookies. Ak pridáš názor, uložíme ním zadané údaje (meno, komentár a prípadne e-mail a odkaz na obrázok) do databázy Google Firebase Firestore a zobrazia sa verejne ostatným návštevníkom. Ak sa zaregistruješ alebo prihlásiš (e-mailom a heslom alebo cez Google), spracuje služba Google Firebase Authentication tvoj e-mail, meno a heslo (heslo sa ukladá len v zašifrovanej podobe a blog ho nevidí); tieto údaje slúžia len na prihlásenie a na automatické doplnenie mena a e-mailu do formulára. Po prihlásení sa v databáze Firestore uloží tvoje meno a to, čo si na svojom profile vyplníš (krátky popis, obľúbené články a zvolená farba auta); tieto údaje sú verejne viditeľné v zozname používateľov, e-mail sa nezverejňuje. Prihlásenie si prehliadač pamätá v lokálnom úložisku, nie v cookies. Svoj účet môžeš nechať odstrániť e-mailom na kontaktnú adresu. Na odstránenie svojho názoru napíš na kontaktný e-mail. V článkoch sú vložené videá z YouTube (cez doménu youtube-nocookie.com) a prehrávač hudby zo Spotify; tieto služby môžu po spustení prehrávania ukladať vlastné údaje o používateľovi.</p>
         <p class="odsek"><a href="#welcome" class="spat">&larr; Späť na hlavnú stránku</a></p>
     
     </script>
@@ -939,13 +1014,36 @@
 
     <script id="template-profile-login" type="text/template">
         <h1>Môj profil</h1>
-        <p class="odsek">Profil vidíš po prihlásení. Použi garáž vpravo hore.</p>
+        <p class="odsek">Profil vidíš po prihlásení. Použi garáž v hlavičke stránky.</p>
     </script>
 
     <script id="template-profile-edit" type="text/template">
         <h1>Môj profil</h1>
         <form id="profile-form" class="formular">
             <p>Prihlásený ako <strong>{{name}}</strong></p>
+
+            <fieldset class="profil-garaz">
+                <legend>Moja garáž</legend>
+                <div id="profile-garage-preview" class="profil-garaz-nahlad"></div>
+                <div class="profil-garaz-ovladanie">
+                    <label for="profile-car-color">Farba auta</label>
+                    <div class="profil-farba">
+                        <input type="color" id="profile-car-color" name="carColor" value="{{carColor}}">
+                        <output id="profile-car-color-code" for="profile-car-color">{{carColor}}</output>
+                    </div>
+                    <div class="profil-paleta" role="group" aria-label="Predvolené farby">
+                        <button type="button" data-car-color="#ffc20e" aria-label="Žltá" title="Žltá"></button>
+                        <button type="button" data-car-color="#d62828" aria-label="Červená" title="Červená"></button>
+                        <button type="button" data-car-color="#2176d2" aria-label="Modrá" title="Modrá"></button>
+                        <button type="button" data-car-color="#238b57" aria-label="Zelená" title="Zelená"></button>
+                        <button type="button" data-car-color="#e6e9ed" aria-label="Biela" title="Biela"></button>
+                        <button type="button" data-car-color="#929ca5" aria-label="Strieborná" title="Strieborná"></button>
+                        <button type="button" data-car-color="#222932" aria-label="Čierna" title="Čierna"></button>
+                        <button type="button" data-car-color="#ed7328" aria-label="Oranžová" title="Oranžová"></button>
+                    </div>
+                    <p class="profil-garaz-pomoc">Vyber si farbu z palety alebo vlastný odtieň. Zmena sa použije po uložení profilu.</p>
+                </div>
+            </fieldset>
 
             <label for="profile-bio">Niečo o mne</label>
             <textarea id="profile-bio" name="bio" rows="5" maxlength="500" placeholder="Aké auto jazdíš, čo ťa baví...">{{bio}}</textarea>

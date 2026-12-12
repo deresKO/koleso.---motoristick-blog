@@ -1,4 +1,5 @@
-import { authReady, getUserId, getUserName } from "./auth.js";
+import { authReady, getUserId, getUserName, setUserCarColor } from "./auth.js";
+import { makeGaragePreview, normalizeCarColor, paintGarage } from "./garage.js";
 import { fetchUserProfile, saveUserProfile, fetchUsers } from "./firebase.js";
 
 /** Lokálne články blogu (id zodpovedá trase #article/id). */
@@ -45,31 +46,64 @@ export async function showMyProfile(target) {
         if (stillOn("profil")) message(target, "Môj profil", "Profil sa nepodarilo načítať.");
         return;
     }
-    if (!stillOn("profil")) return;
+    if (!stillOn("profil") || getUserId() !== uid) return;
 
     const liked = profile.liked || [];
     render(target, "template-profile-edit", {
         uid,
         name: getUserName(),
         bio: profile.bio || "",
+        carColor: normalizeCarColor(profile.carColor),
         articles: ARTICLES.map(a => ({ ...a, checked: liked.includes(a.id) }))
     });
 
     const form = document.getElementById("profile-form");
     const status = document.getElementById("profile-status");
+    const colorInput = form.elements["carColor"];
+    const colorCode = document.getElementById("profile-car-color-code");
+    const preview = makeGaragePreview(document.getElementById("profile-garage-preview"), colorInput.value);
+    const swatches = [...form.querySelectorAll("[data-car-color]")];
+
+    function previewColor() {
+        const color = normalizeCarColor(colorInput.value);
+        paintGarage(preview, color);
+        colorCode.value = color.toUpperCase();
+        swatches.forEach(button => button.setAttribute("aria-pressed",
+            String(button.dataset.carColor === color)));
+    }
+
+    swatches.forEach(button => {
+        button.style.backgroundColor = button.dataset.carColor;
+        button.addEventListener("click", () => {
+            colorInput.value = button.dataset.carColor;
+            previewColor();
+        });
+    });
+    colorInput.addEventListener("input", previewColor);
+    colorInput.addEventListener("change", previewColor);
+    previewColor();
+
+    const submit = form.querySelector('button[type="submit"]');
     form.addEventListener("submit", async event => {
         event.preventDefault();
+        if (getUserId() !== uid || submit.disabled) return;
         const data = {
             name: getUserName(),
+            carColor: normalizeCarColor(colorInput.value),
             bio: form.elements["bio"].value.trim(),
             liked: [...form.querySelectorAll('input[name="liked"]:checked')].map(c => Number(c.value))
         };
+        submit.disabled = true;
+        status.textContent = "Ukladám profil…";
         try {
             await saveUserProfile(uid, data);
+            setUserCarColor(uid, data.carColor);
             status.textContent = "Profil bol uložený.";
         } catch (e) {
             console.error(e);
             status.textContent = "Profil sa nepodarilo uložiť.";
+        } finally {
+            submit.disabled = false;
         }
     });
 }

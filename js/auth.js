@@ -1,6 +1,16 @@
-import { loginWithGoogle, loginWithEmail, registerWithEmail, logout, onUserChange, saveUserProfile } from "./firebase.js";
+import { loginWithGoogle, loginWithEmail, registerWithEmail, logout, onUserChange, saveUserProfile, fetchUserProfile } from "./firebase.js";
+
+import { DEFAULT_CAR_COLOR, paintGarage } from "./garage.js";
 
 let currentUser = null;
+let colorRevision = 0;
+
+/** Nastaví farbu po úspešnom uložení profilu, iba pre aktuálneho používateľa. */
+export function setUserCarColor(uid, color) {
+    if (uid !== getUserId()) return;
+    colorRevision++;
+    paintGarage(document.getElementById("garaz"), color);
+}
 
 let markAuthReady;
 /** Splní sa, keď Firebase prvýkrát oznámi, či je niekto prihlásený (po načítaní stránky). */
@@ -176,8 +186,20 @@ export function initAuth() {
     onUserChange(user => {
         const previousName = getUserName();
         const previousEmail = getUserEmail();
+        const previousUid = getUserId();
         currentUser = user;
+        const revision = ++colorRevision;
+        if (user && previousUid !== user.uid) {
+            paintGarage(document.getElementById("garaz"), DEFAULT_CAR_COLOR);
+        }
         updateMenu();
+        if (user) {
+            fetchUserProfile(user.uid).then(profile => {
+                if (revision === colorRevision && getUserId() === user.uid) {
+                    paintGarage(document.getElementById("garaz"), profile?.carColor);
+                }
+            }).catch(e => console.error("Farbu auta sa nepodarilo načítať:", e));
+        }
         markAuthReady();
 
         // stránka profilu závisí od prihlásenia, preto ju po zmene prekresli
